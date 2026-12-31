@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Draws every banner and concept screen. Open with ?shot=<name>; render.ps1 saves them all.
-     Banners are 1052 x 592, concept screens 640 x 1280, phones 824 x 1732. -->
+     Banners are 1052 x 592, concept screens 640 x 1280, phones 824 x 1732, the link preview 1200 x 630. -->
 <meta charset="utf-8">
 <style>html,body{margin:0;overflow:hidden}svg{display:block}</style>
 <body></body>
@@ -98,6 +98,11 @@ const SCREENS = {
   unsaid: ['paperSky', unsaidScreen(566), false],
 };
 const SHOTS = {
+  // What Discord, iMessage and others show when someone shares the site.
+  share: () => svg(1200, 630, `${COMMON}<rect width="1200" height="630" fill="#f3f2f7"/><text x="600" y="122" ${FONT} font-size="88" font-weight="800" letter-spacing="-4" text-anchor="middle" fill="#0c0c12">Make your iPhone fun again</text>${Object.values(SCREENS).map(([sky, inside, clock], i) => {
+    const s = .56, lean = (i - 1.5) * 5, x = 600 + (i - 1.5) * 250, y = 186 + Math.abs(i - 1.5) * 18;
+    return `<g filter="url(#lift)">${phone(`s${i}`, sky, inside, clock, `translate(${x} ${y + 433 * s}) rotate(${lean}) scale(${s}) translate(-195 -422)`)}</g>`;
+  }).join('')}`),
   ...Object.fromEntries(Object.entries(SCREENS).map(([k, [sky, inside, clock]]) => [`${k}-phone`, () => svg(412, 866, COMMON + phone('p', sky, inside, clock, 'translate(11 11)'), 2)])),
   'unsaid-banner': () => banner('coralRoom', unsaidArt, words('Unsaid', ['Slide to take', 'it back.'])),
   'unsaid-featured': () => banner('coralRoom', unsaidArt, '', -238),

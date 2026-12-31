@@ -33,6 +33,8 @@ Everything except the `.deb` is optional, but this is what gives a tweak its loo
 
 `depictions/native/com.example.sampletweak` is a small depiction to copy.
 
+Link previews in chats use `assets/banners/share.jpg`.
+
 The home page shows tweaks in the order of `repo.config.json`, and the first four with a `phone` picture stand at the top. A tweak listed there without a `.deb` says "Coming soon" until you add one.
 
 ## Artwork

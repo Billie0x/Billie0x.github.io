@@ -20,6 +20,7 @@ $shots = foreach ($tweak in 'tuggle', 'swallow', 'droplet', 'unsaid') {
         [pscustomobject]@{ Name = "$tweak-$part"; Folder = $kind[0]; Size = $kind[1]; Scale = $kind[2] }
     }
 }
+$shots = @([pscustomobject]@{ Name = 'share'; Folder = 'banners'; Size = '1200,630'; Scale = 1 }) + $shots
 $shots = @($shots | Where-Object Name -like $Only)
 
 # Four at a time, each with its own browser profile.
