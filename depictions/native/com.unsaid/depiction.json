@@ -1,0 +1,124 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://Billie0x.github.io/assets/banners/unsaid-banner.jpg",
+  "tintColor": "#FF453A",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Unsaid turns the backspace key into a slider.**\n\nDrag left to mark words, drag back to keep them, let go and they are gone."
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Concept art",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{180, 360}",
+          "itemCornerRadius": 18,
+          "screenshots": [
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/unsaid-1.jpg",
+              "accessibilityText": "Words crumbling into dust as the backspace key slides left"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/unsaid-2.jpg",
+              "accessibilityText": "The ten animations: Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/unsaid-3.jpg",
+              "accessibilityText": "The Trash Drawer above the keyboard, with removed words to bring back"
+            }
+          ]
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "What it does",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Slide to delete:** Drag left from backspace to mark words, drag back to keep them, and let go to remove them.\n- **Ten animations:** Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate, each with its own sound. Surprise picks a different one each time.\n- **Trash Drawer:** Swipe up from backspace and keep holding to see your last 10 removals, then tap one to bring it back. A quick swipe up restores the newest.\n- **Whole sentences:** Move your finger down while dragging to take full sentences.\n- **Combo Mode:** Remove text several times in a row and the effects get bigger.\n- **Four rulers:** Classic, Glass, Neon and Minimal, in any color.\n- **Sound packs:** Natural, Keyboard, Retro and Samurai."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Good to know",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Everything is in **Settings → Unsaid**, with a live demo at the top.\n\nYour text is never saved to disk or sent anywhere. The Trash Drawer empties when you leave the app, and passwords are never kept.\n\nOn web pages you get the ruler and the count, without the animations or restore.\n\nUnsaid is in beta and has mostly been tested in a simulator. If something goes wrong, enter your jailbreak's safe mode and remove Unsaid."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "0.6.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "iOS",
+          "text": "15 to 26"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Jailbreaks",
+          "text": "Rootless, RootHide"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Made by",
+          "text": "Billie"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "All releases",
+          "action": "https://github.com/Billie0x/Unsaid/releases"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report a bug",
+          "action": "https://github.com/Billie0x/Unsaid/issues"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 0.6.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Five more animations:** Black Hole, Glitch, Melt, Ink and Pixelate.\n- **Trash Drawer**, **Combo Mode**, four sound packs and four ruler themes."
+        }
+      ]
+    }
+  ]
+}
