@@ -1,0 +1,63 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+  "tintColor": "#2CB1BC",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Swallow"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.5.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "Rootless (arm64), RootHide (arm64e)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "GitHub Releases",
+          "action": "https://github.com/Billie0x/Swallow/releases"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.5.1 (beta)"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Added to Billie's Repo (Rootless & RootHide)"
+        }
+      ]
+    }
+  ]
+}

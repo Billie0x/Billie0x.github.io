@@ -5,8 +5,20 @@
   "banners": [
     {
       "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
-      "title": "Welcome to Billie's Repo",
-      "package": "com.example.sampletweak",
+      "title": "Swallow",
+      "package": "com.swallow.tweak",
+      "hideShadow": false
+    },
+    {
+      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+      "title": "Tuggle",
+      "package": "com.tuggle.tweak",
+      "hideShadow": false
+    },
+    {
+      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+      "title": "DropletBanner",
+      "package": "com.billie.dropletbanner",
       "hideShadow": false
     }
   ]

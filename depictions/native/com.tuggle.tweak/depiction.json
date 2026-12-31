@@ -1,0 +1,63 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+  "tintColor": "#A78BFA",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Tuggle"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.6.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "Rootless (arm64), RootHide (arm64e)"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "GitHub Releases",
+          "action": "https://github.com/Billie0x/Tuggle/releases"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.6.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Added to Billie's Repo (Rootless & RootHide)"
+        }
+      ]
+    }
+  ]
+}

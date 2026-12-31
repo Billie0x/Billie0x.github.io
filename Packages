@@ -1,0 +1,117 @@
+Package: com.swallow.tweak
+Name: Swallow
+Version: 1.5.1
+Architecture: iphoneos-arm64e
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Installed-Size: 1532
+Filename: ./debs/roothide/Swallow_1.5.1_roothide.deb
+Size: 465870
+MD5sum: cf2b56ba8bd932b248e088329431225e
+SHA1: 18eda7746c715e58d8bf6db7bb17184b7a8a2f72
+SHA256: 584f3729ea56e24b05c72268af6b9dad21762bdda9982f88e982247f6acf95c5
+SHA512: 684077848d27e73c1c0df7621a4f3398472a8f1ee20046060cd574e2ebb1abe74303fbe527ab9adf6805100108d62174f4cabde11d10a0682bc0522db4332a1a
+Description: The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.swallow.tweak
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.swallow.tweak/depiction.json
+
+Package: com.tuggle.tweak
+Name: Tuggle
+Version: 1.6.0
+Architecture: iphoneos-arm64e
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Installed-Size: 3500
+Filename: ./debs/roothide/Tuggle_1.6.0_roothide.deb
+Size: 940928
+MD5sum: 53d2796cfc612aa697c5f35d882faf73
+SHA1: 2acb602f9353d52dd54b6bb1ff06d3473909c52f
+SHA256: f9cfabe9ec18d0b122f7b3a60bfb0701728f78ce82bd68d28a8d3cac3aed32be
+SHA512: 6875f48e1fdc186b7e21ad724379d1e5242ef2e7b1d763603c4e80c92f9c0ffeb96b82c33f909baa63a2adb99d1ed139e970a3033cdc27db382fed231614e34c
+Description: A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.tuggle.tweak
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.tuggle.tweak/depiction.json
+
+Package: com.billie.dropletbanner
+Name: DropletBanner
+Version: 1.9.0
+Architecture: iphoneos-arm64e
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.custom.dropletbanner
+Replaces: com.custom.dropletbanner
+Installed-Size: 736
+Filename: ./debs/roothide/com.billie.dropletbanner_1.9.0_iphoneos-arm64e.deb
+Size: 203502
+MD5sum: 4f76987ba29a8465d070f98a48606812
+SHA1: 58a9a1006ba225e2be29b063c4a7a88e88b071b1
+SHA256: 75fc6e0243de519015bffabdf18bb97990da42db3ffe302ba7604367091cabcf
+SHA512: 4b9c55a683870e81cc5214f702858e8cf966232b337f1d4692904889b70ca1de5fbe932f238975735d8397864209bc35591cdbac5e44910cee004bea55cf01d9
+Description: Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.billie.dropletbanner
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.billie.dropletbanner/depiction.json
+
+Package: com.swallow.tweak
+Name: Swallow
+Version: 1.5.1
+Architecture: iphoneos-arm64
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Installed-Size: 1532
+Filename: ./debs/rootless/Swallow_1.5.1_rootless.deb
+Size: 465996
+MD5sum: 58410a22bacc6bbfb69a2f9c7e1a89de
+SHA1: bf988f7c69a960c1641e275f2c066a6f8b4ae388
+SHA256: fd371b3d4d41c73605e3283178b7e701dfba4c93e8328c7f02a38d5a93cd69ad
+SHA512: 3000873d627c3aea71b0097019430b0e44ce823c5727105891787e0d218c0de78f5ee4ae55c66c7a5bd49341408eb8ff318e16f677e7c1e34dc42ade7c7c3bf7
+Description: The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.swallow.tweak
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.swallow.tweak/depiction.json
+
+Package: com.tuggle.tweak
+Name: Tuggle
+Version: 1.6.0
+Architecture: iphoneos-arm64
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Installed-Size: 3500
+Filename: ./debs/rootless/Tuggle_1.6.0_rootless.deb
+Size: 940908
+MD5sum: 2a767c1c53316bbedeea642c8cefb505
+SHA1: 30d4d2b0ee9a004dd351a09a3c858f5a48c64974
+SHA256: b1f31f48af3a37bb2dcb81e72b3c252cf485cb733722ae6899a772279948b586
+SHA512: 51b6b725c6e20f18721b2f44e180e5420af902291cfd02cc1072bce4cbb6f5ca30780479779026ca74789b3b09edc4ed8e14310331d3d333bb89b2836aa2aeb8
+Description: A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.tuggle.tweak
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.tuggle.tweak/depiction.json
+
+Package: com.billie.dropletbanner
+Name: DropletBanner
+Version: 1.9.0
+Architecture: iphoneos-arm64
+Maintainer: Billie
+Author: Billie
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.custom.dropletbanner
+Replaces: com.custom.dropletbanner
+Installed-Size: 736
+Filename: ./debs/rootless/com.billie.dropletbanner_1.9.0_iphoneos-arm64.deb
+Size: 203690
+MD5sum: 1ffefde3152a1f4fdfd23c515d8fa332
+SHA1: 7bf02c5125dea2b4ea9f828c0fb677a42fc1b93e
+SHA256: 442efe8855326d0f69d52f9952811e67258a906eccae9f3445db77993c62c646
+SHA512: 97f5c3175ea7d575fd8f9d99cd754f462711de0f4f3415372c0d57aa7c7883d67989931319856a91d8fc8686ecc76f1387e8000faa85f907b7cc937e47a5c3b1
+Description: Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.
+Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.billie.dropletbanner
+SileoDepiction: https://Billie0x.github.io/depictions/native/com.billie.dropletbanner/depiction.json
