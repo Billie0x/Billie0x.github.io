@@ -46,7 +46,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Slide to delete:** Drag left from backspace to mark words, drag back to keep them, and let go to remove them.\n- **Ten animations:** Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate, each with its own sound. Surprise picks a different one each time.\n- **Trash Drawer:** Swipe up from backspace and keep holding to see your last 10 removals, then tap one to bring it back. A quick swipe up restores the newest.\n- **Whole sentences:** Move your finger down while dragging to take full sentences.\n- **Combo Mode:** Remove text several times in a row and the effects get bigger.\n- **Four rulers:** Classic, Glass, Neon and Minimal, in any color.\n- **Sound packs:** Natural, Keyboard, Retro and Samurai."
+          "markdown": "- **Slide to delete:** Drag left from backspace to mark words, drag back to keep them, and let go to remove them.\n- **Ten animations:** Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate, each with its own sound. Roll the dice for a different one each time.\n- **Trash Drawer:** Swipe up from backspace and keep holding to see your last 10 removals, then tap one to bring it back. A quick swipe up restores the newest.\n- **Whole sentences:** Move your finger down while dragging to take full sentences.\n- **Combo Mode:** Remove text several times in a row and the effects get bigger.\n- **Twelve rulers:** Classic, Glass, Neon, Minimal, Wave, Dots, Rainbow, Candy, Tape, Wood, Katana and Pixel, in any color.\n- **Sound packs:** Natural, Keyboard, Retro and Samurai."
         },
         {
           "class": "DepictionSeparatorView"
@@ -71,7 +71,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.6.0"
+          "text": "0.7.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -109,6 +109,18 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 0.7.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Eight new rulers:** Wave, Dots, Rainbow, Candy, Tape, Wood, Katana and Pixel. Slide through all twelve in Settings.\n- **Dice button** under the animations, for a different one each time.\n- **Sounds** are now right under the animations.\n- Fixed the corners of the keys showing around the Glass and Minimal rulers."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "Version 0.6.0",
