@@ -46,7 +46,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Slide to delete:** Drag left from backspace to mark words, drag back to keep them, and let go to remove them.\n- **Ten animations:** Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate, each with its own sound. Roll the dice for a different one each time.\n- **Trash Drawer:** Swipe up from backspace and keep holding to see the last 10 things you deleted, with a slide or the normal way, then tap one to bring it back. A quick swipe up restores the newest.\n- **Whole sentences:** Move your finger down while dragging to take full sentences.\n- **Combo Mode:** Remove text several times in a row and the effects get bigger.\n- **Twelve rulers:** Classic, Glass, Neon, Minimal, Wave, Dots, Rainbow, Candy, Tape, Wood, Katana and Pixel, in any color.\n- **Sound packs:** Natural, Keyboard, Retro and Samurai."
+          "markdown": "- **Slide to delete:** Drag left from backspace to mark words, drag back to keep them, and let go to remove them.\n- **Ten animations:** Dust, Vacuum, Shatter, Burn, Confetti, Black Hole, Glitch, Melt, Ink and Pixelate, each with its own sound. Roll the dice for a different one each time.\n- **Trash Drawer:** Swipe up from backspace and keep holding to see the last 10 things you deleted, with a slide or the normal way, then tap one to bring it back. A quick swipe up restores the newest.\n- **Whole sentences:** Move your finger down while dragging to take full sentences.\n- **Combo Mode:** Remove text several times in a row and the effects get bigger.\n- **Ruler Pets:** A cat, a ghost or a small samurai runs along the ruler and eats your words. It falls asleep when you stop.\n- **Boss Fight:** A long message gets a health bar. Each slide hits it, and removing the last word is a K.O.\n- **Twenty rulers:** Classic, Glass, Neon, Minimal, Wave, Dots, Rainbow, Candy, Tape, Wood, Katana, Pixel, Galaxy, Lava, Ice, Piano, Circuit, Bamboo, Sunset and Film, in any color.\n- **Sound packs:** Natural, Keyboard, Retro and Samurai."
         },
         {
           "class": "DepictionSeparatorView"
@@ -71,7 +71,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "0.7.1"
+          "text": "0.8.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -109,6 +109,18 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 0.8.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Ruler Pets:** a cat, a ghost or a small samurai runs along the ruler and eats your words.\n- **Boss Fight:** a long message gets a health bar, and removing the last word is a K.O.\n- **Eight new rulers:** Galaxy, Lava, Ice, Piano, Circuit, Bamboo, Sunset and Film.\n\nPets and Boss Fight are off at first. Turn them on in **Settings → Unsaid**."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "Version 0.7.1",
