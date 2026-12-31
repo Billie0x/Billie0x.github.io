@@ -13,6 +13,40 @@
   try { saved = localStorage.getItem('theme'); } catch { /* storage is off */ }
   setTheme(saved === 'dark');
 
+  // Tuggle's own two sounds: a click when the pull catches, and a clack further down.
+  // Browsers only allow sound once a tap or pull has ended, so one that comes too early waits for that.
+  let audio = null;
+  let missed = 0;
+  const sounds = [];
+  const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (Offline) {
+    ['lamp-click.wav', 'lamp-clack.wav'].forEach(async (file, i) => {
+      try {
+        const data = await (await fetch(new URL(file, here))).arrayBuffer();
+        sounds[i + 1] = await new Offline(1, 1, 44100).decodeAudioData(data);
+      } catch { /* the lamp works without sound */ }
+    });
+  }
+  const wakeSound = () => {
+    try {
+      audio ||= new (window.AudioContext || window.webkitAudioContext)();
+      return audio.state === 'running' ? Promise.resolve() : audio.resume();
+    } catch { return Promise.reject(); }
+  };
+  const play = (stage) => {
+    if (!sounds[stage] || !audio) return;
+    if (audio.state !== 'running') return void (missed = stage);
+    const source = audio.createBufferSource();
+    source.buffer = sounds[stage];
+    source.connect(audio.destination);
+    source.start();
+  };
+  const playMissed = () => {
+    const stage = missed;
+    missed = 0;
+    wakeSound().then(() => stage && play(stage)).catch(() => {});
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const lamp = document.createElement('button');
     lamp.className = 'lamp';
@@ -28,9 +62,10 @@
     const bulb = lamp.querySelector('.lamp-bulb');
 
     // The lamp is a weight on a chain: it has an angle, a stretch, and a speed for each.
-    const PULL = 34; // how far down counts as a pull
+    const PULL = 34; // how far down the chain clicks, and counts as a pull
+    const FAR = 78; // how far down it clacks
     let angle = 0, stretch = 0, turning = 0, bouncing = 0;
-    let hold = null, dragged = false, frame = 0, before = 0;
+    let hold = null, dragged = false, stage = 0, frame = 0, before = 0;
 
     const show = () => {
       swing.style.transform = `rotate(${angle}rad)`;
@@ -90,6 +125,8 @@
       hold = { x: e.clientX, y: e.clientY, dx: r.left + r.width / 2 - x, dy: r.top + r.height / 2 - top.top, rest: 0 };
       hold.rest = Math.hypot(hold.dx, hold.dy) - stretch;
       dragged = false;
+      stage = missed = 0;
+      wakeSound().catch(() => {});
       turning = bouncing = 0;
       lamp.setPointerCapture(e.pointerId);
     });
@@ -104,11 +141,16 @@
       angle = Math.max(-1.1, Math.min(1.1, Math.atan2(-x, y)));
       const pull = Math.max(0, Math.hypot(x, y) - hold.rest);
       stretch = 130 * (1 - Math.exp(-pull / 130)); // harder the further it goes
+      const now = stretch > FAR ? 2 : stretch > PULL ? 1 : 0;
+      if (now > stage) play(now);
+      // It has to go back a little before it can click again, so a shaky finger doesn't rattle.
+      if (now > stage || stretch < (stage === 2 ? FAR : PULL) - 8) stage = now;
       show();
     });
     const letGo = (e) => {
       if (!hold) return;
       hold = null;
+      playMissed();
       const pulled = e.type === 'pointerup' && dragged && stretch > PULL;
       if (still.matches) {
         angle = stretch = 0;
@@ -122,6 +164,8 @@
     lamp.addEventListener('click', () => {
       if (dragged) return void (dragged = false);
       push(0.9, 420);
+      missed = 1;
+      playMissed();
       toggle();
     });
 
