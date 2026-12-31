@@ -4,50 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Billie's Repo</title>
-  <meta name="description" content="Free iOS jailbreak tweaks by Billie, for Rootless and RootHide." />
+  <meta name="description" content="iOS jailbreak tweaks by Billie, for Rootless and RootHide." />
   <meta property="og:title" content="Billie's Repo" />
-  <meta property="og:description" content="Free iOS jailbreak tweaks by Billie, for Rootless and RootHide." />
+  <meta property="og:description" content="iOS jailbreak tweaks by Billie, for Rootless and RootHide." />
   <meta property="og:image" content="https://Billie0x.github.io/assets/banners/tuggle-banner.jpg" />
   <link rel="icon" type="image/png" href="./CydiaIcon.png" />
   <link rel="apple-touch-icon" href="./CydiaIcon.png" />
-  <script src="./assets/lights.js"></script>
+  <meta name="theme-color" content="#f3f2f7" />
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-  <button id="lamp" class="lamp" type="button" aria-label="Lights" aria-pressed="false" title="Pull me">
-    <span class="lamp-swing">
-      <span class="lamp-chain"></span>
-      <span class="lamp-bulb">
-        <img src="./assets/lamp-off.svg" alt="" draggable="false" />
-        <img class="lamp-lit" src="./assets/lamp-lit.svg" alt="" draggable="false" />
-      </span>
-    </span>
-  </button>
-
   <main class="page">
     <header class="hero">
-      <p class="owner"><img src="./CydiaIcon.png" alt="" width="52" height="52" /><span id="repo-name">Billie's Repo</span></p>
-      <h1>Tweaks that hang around the top of your iPhone</h1>
-      <p id="repo-desc" class="lead">Free iOS jailbreak tweaks by Billie, for Rootless and RootHide.</p>
-
+      <p class="owner"><img src="./CydiaIcon.png" alt="" width="44" height="44" /><span id="repo-name">Billie's Repo</span></p>
+      <h1>Make your iPhone fun again</h1>
+      <p id="repo-desc" class="lead">iOS jailbreak tweaks by Billie, for Rootless and RootHide.</p>
       <div class="actions">
-        <a id="add-sileo" class="btn btn-main" href="sileo://source/https://Billie0x.github.io">Add to Sileo</a>
+        <a id="add-sileo" class="btn btn-sileo" href="sileo://source/https://Billie0x.github.io">Add to Sileo</a>
         <a id="add-zebra" class="btn" href="zbra://sources/add/https://Billie0x.github.io">Add to Zebra</a>
       </div>
-      <p class="more">Also for <a id="add-installer" href="#">Installer</a> and <a id="add-cydia" href="#">Cydia</a>, or add the address yourself:</p>
-      <div class="address">
-        <code id="repo-url">https://Billie0x.github.io</code>
-        <button id="copy-btn" type="button">Copy</button>
-      </div>
+      <nav id="fan" class="fan" aria-label="Tweaks"></nav>
     </header>
 
     <section aria-labelledby="tweaks-title">
       <div class="list-head">
-        <h2 id="tweaks-title">Tweaks</h2>
+        <h2 id="tweaks-title">Pick your favorite</h2>
         <input id="search-input" type="search" placeholder="Search tweaks" aria-label="Search tweaks" hidden />
       </div>
       <div id="packages" class="tweaks" aria-live="polite"></div>
       <noscript><p>Turn on JavaScript to see the tweaks here, or add the repo to Sileo.</p></noscript>
+    </section>
+
+    <section class="add" aria-labelledby="add-title">
+      <h2 id="add-title">Get them all</h2>
+      <p>Add this address to your package manager, or open it in <a id="add-installer" href="#">Installer</a> or <a id="add-cydia" href="#">Cydia</a>.</p>
+      <div class="address">
+        <code id="repo-url">https://Billie0x.github.io</code>
+        <button id="copy-btn" type="button">Copy</button>
+      </div>
     </section>
 
     <footer class="credit">

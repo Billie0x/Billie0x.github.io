@@ -1,4 +1,4 @@
-import { downloads, escapeHtml, groupTweaks, loadRepo, safeUrl } from './common.js';
+import { allTweaks, downloads, escapeHtml, loadRepo, safeUrl } from './common.js';
 
 // Draws the same depiction.json that Sileo uses.
 const base = '../../';
@@ -12,7 +12,7 @@ const markdown = (text) =>
     const lines = block.split('\n');
     return lines.every((l) => l.startsWith('- '))
       ? `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`
-      : `<p>${lines.map(inline).join('<br />')}</p>`;
+      : `<p${/^\*\*[^*]+\*\*$/.test(block) ? ' class="headline"' : ''}>${lines.map(inline).join('<br />')}</p>`;
   }).join('');
 
 // Pictures come from this copy of the site, so a local preview shows local files.
@@ -47,7 +47,7 @@ try {
   if (!res.ok) throw new Error('no depiction');
   const data = await res.json();
   const site = repo?.baseUrl;
-  const tweak = groupTweaks(repo?.packages).find((t) => t.id === id);
+  const tweak = allTweaks(repo).find((t) => t.id === id);
   const tabs = data.tabs || [{ tabname: 'Details', views: data.views || [] }];
   if (/^#[0-9a-f]{6}$/i.test(data.tintColor || '')) root.style.setProperty('--tint', data.tintColor);
   document.title = tweak ? `${tweak.name} - Billie's Repo` : id;
@@ -56,11 +56,11 @@ try {
     ${data.headerImage ? `<img class="wide" src="${picture(data.headerImage, site)}" alt="" width="1578" height="888" />` : ''}
     <header class="about">
       ${tweak?.icon ? `<img class="tweak-icon" src="${escapeHtml(base + tweak.icon)}" alt="" width="72" height="72" />` : ''}
-      <div class="tweak-name"><h1>${escapeHtml(tweak?.name || id)}</h1>${tweak ? `<span>Version ${escapeHtml(tweak.version)}</span>` : ''}</div>
-      <a class="btn btn-main" href="sileo://package/${escapeHtml(id)}">Open in Sileo</a>
+      <div class="tweak-name"><h1>${escapeHtml(tweak?.name || id)}</h1>${tweak ? `<span>${tweak.soon ? 'Coming soon' : `Version ${escapeHtml(tweak.version)}`}</span>` : ''}</div>
+      ${tweak?.soon ? '' : `<a class="btn btn-sileo" href="sileo://package/${escapeHtml(id)}">Open in Sileo</a>`}
     </header>
     ${tweak ? `<div class="files">${downloads(tweak, base)}</div>` : ''}
-    <div class="tabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${escapeHtml(t.tabname)}</button>`).join('')}</div>
+    <div class="tabs" role="tablist" ${tabs.length < 2 ? 'hidden' : ''}>${tabs.map((t, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${escapeHtml(t.tabname)}</button>`).join('')}</div>
     ${tabs.map((t, i) => `<section role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}" ${i ? 'hidden' : ''}>${(t.views || []).map((v) => view(v, site)).join('')}</section>`).join('')}`;
 
   const buttons = [...root.querySelectorAll('[role=tab]')];

@@ -1,23 +1,28 @@
-import { downloads, escapeHtml, groupTweaks, loadRepo } from './common.js';
+import { downloads, escapeHtml, allTweaks, loadRepo } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 let repoUrl = 'https://Billie0x.github.io';
 let tweaks = [];
 
+const tint = (t) => (/^#[0-9a-f]{6}$/i.test(t.tint || '') ? t.tint : '#0c0c12');
+
+const phone = (t, i, all) =>
+  `<a class="phone" href="#${escapeHtml(t.id)}" style="--i: ${i}; --n: ${all.length}"><img src="${escapeHtml(t.phone)}" alt="${escapeHtml(t.name)}" width="824" height="1732" /></a>`;
+
 function card(t) {
-  const page = t.depictionUrl || `./${t.filename}`;
-  return `<article class="tweak">
-    ${t.banner ? `<a class="tweak-banner" href="${escapeHtml(page)}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(t.banner)}" alt="" width="1578" height="888" /></a>` : ''}
+  const page = escapeHtml(t.depictionUrl || `./${t.filename}`);
+  return `<article class="tweak" id="${escapeHtml(t.id)}" style="--tint: ${tint(t)}">
+    ${t.art ? `<a class="tweak-art" href="${page}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(t.art)}" alt="" width="1578" height="888" loading="lazy" /></a>` : ''}
     <div class="tweak-body">
-      ${t.icon ? `<img class="tweak-icon" src="${escapeHtml(t.icon)}" alt="" width="60" height="60" />` : ''}
-      <div class="tweak-name"><h3><a href="${escapeHtml(page)}">${escapeHtml(t.name)}</a></h3><span>Version ${escapeHtml(t.version)}</span></div>
+      <div class="tweak-title">
+        ${t.icon ? `<img class="tweak-icon" src="${escapeHtml(t.icon)}" alt="" width="64" height="64" />` : ''}
+        <div class="tweak-name"><h3><a href="${page}">${escapeHtml(t.name)}</a></h3><span>${t.soon ? 'Coming soon' : `Version ${escapeHtml(t.version)}`}</span></div>
+      </div>
       <p>${escapeHtml(t.summary || t.description)}</p>
-      <a class="btn btn-main" href="${escapeHtml(page)}">See ${escapeHtml(t.name)}</a>
-      <div class="files">${downloads(t, './')}</div>
+      <div class="tweak-end"><a class="btn btn-tint" href="${page}">See ${escapeHtml(t.name)}</a><div class="files">${downloads(t, './')}</div></div>
     </div>
   </article>`;
 }
-
 function render() {
   const q = $('search-input').value.trim().toLowerCase();
   const found = tweaks.filter((t) => `${t.name} ${t.id} ${t.description}`.toLowerCase().includes(q));
@@ -47,48 +52,6 @@ $('copy-btn').addEventListener('click', async () => {
 });
 $('search-input').addEventListener('input', render);
 
-// The lamp. Click it, or pull it down and let go.
-const lamp = $('lamp');
-const root = document.documentElement;
-const showState = () => lamp.setAttribute('aria-pressed', String(root.dataset.lights === 'on'));
-function toggleLights() {
-  root.dataset.lights = root.dataset.lights === 'on' ? 'off' : 'on';
-  try { localStorage.setItem('lights', root.dataset.lights); } catch { /* storage is off */ }
-  showState();
-  lamp.classList.remove('swinging');
-  void lamp.offsetWidth; // starts the swing again
-  lamp.classList.add('swinging');
-}
-let startY = null;
-let dragged = false;
-lamp.addEventListener('pointerdown', (e) => {
-  startY = e.clientY;
-  dragged = false;
-  lamp.setPointerCapture(e.pointerId);
-  lamp.classList.add('pulling');
-});
-lamp.addEventListener('pointermove', (e) => {
-  if (startY === null) return;
-  const pull = Math.max(0, Math.min(90, (e.clientY - startY) * 0.7));
-  if (pull > 6) dragged = true;
-  lamp.style.setProperty('--pull', `${pull}px`);
-});
-function letGo(e) {
-  if (startY === null) return;
-  const far = e.type === 'pointerup' && e.clientY - startY > 36;
-  startY = null;
-  lamp.classList.remove('pulling');
-  lamp.style.setProperty('--pull', '0px');
-  if (dragged && far) toggleLights();
-}
-lamp.addEventListener('pointerup', letGo);
-lamp.addEventListener('pointercancel', letGo);
-lamp.addEventListener('click', () => {
-  if (!dragged) toggleLights();
-  dragged = false;
-});
-showState();
-
 links();
 try {
   const repo = await loadRepo('./');
@@ -98,7 +61,8 @@ try {
   $('repo-desc').textContent = repo.description;
   if (repo.support) $('support').href = repo.support;
   if (repo.updatedAt) $('updated-at').textContent = `Updated ${new Date(repo.updatedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}`;
-  tweaks = groupTweaks(repo.packages);
+  tweaks = allTweaks(repo);
+  $('fan').innerHTML = tweaks.filter((t) => t.phone).slice(0, 4).map(phone).join('');
   $('search-input').hidden = tweaks.length < 6;
   render();
 } catch {

@@ -13,20 +13,20 @@ export async function loadRepo(base) {
   return res.json();
 }
 
-// repo.json has one entry per .deb. This makes one per tweak, with its newest file for each jailbreak.
-export function groupTweaks(packages) {
+// One entry per tweak, with its newest file for each jailbreak. The tweaks named in repo.config.json
+// come first and in that order; one that has no .deb yet is marked as coming soon.
+export function allTweaks(repo) {
   const newer = (a, b) => a.localeCompare(b, undefined, { numeric: true }) > 0;
-  const tweaks = new Map();
-  for (const p of packages || []) {
-    const t = tweaks.get(p.id) || { ...p, files: {} };
-    if (newer(p.version, t.version)) Object.assign(t, p, { files: t.files });
+  const tweaks = new Map((repo?.tweaks || []).map((t) => [t.id, { ...t, soon: true, files: {} }]));
+  for (const p of repo?.packages || []) {
+    const t = tweaks.get(p.id) || { files: {} };
+    if (!t.version || newer(p.version, t.version)) Object.assign(t, p, { soon: false });
     const old = t.files[p.architectureLabel];
     if (!old || newer(p.version, old.version)) t.files[p.architectureLabel] = p;
     tweaks.set(p.id, t);
   }
-  return [...tweaks.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return [...tweaks.values()];
 }
-
 export const downloads = (tweak, base) =>
   ['Rootless', 'RootHide', 'Rootful', 'All']
     .filter((label) => tweak.files[label])

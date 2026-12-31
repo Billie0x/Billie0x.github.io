@@ -1,6 +1,6 @@
 # Billie's Repo
 
-Free iOS jailbreak tweaks by Billie, for Rootless and RootHide. Add it to Sileo or Zebra:
+iOS jailbreak tweaks by Billie, for Rootless and RootHide. Add it to Sileo or Zebra:
 
 ```
 https://Billie0x.github.io
@@ -26,16 +26,18 @@ Everything except the `.deb` is optional, but this is what gives a tweak its loo
 | What | Where |
 |---|---|
 | Icon, square PNG | `assets/icons/<package id>.png` |
-| Banner, 1052 x 592 or larger | `assets/banners/` |
-| Short description and banner for the home page | `tweaks` in `repo.config.json` |
+| Banner with the name on it, and one without, 1052 x 592 or larger | `assets/banners/` |
+| Name, short description, art and phone for the home page | `tweaks` in `repo.config.json` |
 | Page in Sileo and on the web | `depictions/native/<package id>/depiction.json` |
 | Banner on the Sileo home page | `sileo-featured.json` |
 
 `depictions/native/com.example.sampletweak` is a small depiction to copy.
 
+The home page shows tweaks in the order of `repo.config.json`, and the first four with a `phone` picture stand at the top. A tweak listed there without a `.deb` says "Coming soon" until you add one.
+
 ## Artwork
 
-The banners and concept screens are drawn in `design/art.html`. After changing it, run this on Windows:
+The banners, concept screens and phones are drawn in `design/art.html`. After changing it, run this on Windows:
 
 ```powershell
 pwsh design/render.ps1

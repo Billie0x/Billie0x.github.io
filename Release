@@ -3,19 +3,19 @@ Label: Billie's Repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Date: Thu, 31 Dec 2026 06:56:53 GMT
+Date: Thu, 31 Dec 2026 08:07:39 GMT
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
-Description: Free iOS jailbreak tweaks by Billie, for Rootless and RootHide.
+Description: iOS jailbreak tweaks by Billie, for Rootless and RootHide.
 MD5Sum:
- 694a33dea54781d0ca399e89d516c58f 6385 Packages
- ac5bd978a46c38d3d837083daa3b6b2b 1930 Packages.gz
+ 8025467f8587b18018f2646cdd64b0ba 8392 Packages
+ 19f5ba6d56787bb64025ade53f7229cc 2416 Packages.gz
 SHA1:
- c3fb9d97cfade576c6903e0f9e384c905f73facb 6385 Packages
- 88f152d93066d287ed9f28d4c0e0aa073bdffbca 1930 Packages.gz
+ 151eb6b6d3bfe06c51fe95bdec80efb055f95c10 8392 Packages
+ 8ec7161edd712195e3f3b69a9857ebb616723814 2416 Packages.gz
 SHA256:
- 373cd92ac8da835aabe71c13e83946f20422811b7b7a0e45cf4d70739226f2d5 6385 Packages
- 6235357b0a89e3f43024df50b5fde1c93bd1dbb5870bace11fc1a4ccc3d28b5d 1930 Packages.gz
+ f6e659126df11700bab45624bb1d7065c26918174dd760bf11cf2384a9f1fbe5 8392 Packages
+ ac44e293eac952140cfed872a6e8f1564811579f61ff56a18e17677e839e797a 2416 Packages.gz
 SHA512:
- 6c811501e9cd22f70a4d5322fa97c475710e81462eaa8e0eb579c135ef48ac602b0d585f0c3bb9f228499a9ce9e5cc9733ff828477160300f4d2da46a0f1c598 6385 Packages
- 8d5cd1fe4a1021c1eaddac044cc0c90fa3acc1d5fb700645c20f246e654dc8e129f468b45a971f2eaf098c7a827987bfebfa684d852d359d55405cf5c6dee4eb 1930 Packages.gz
+ 6cec8b28d63fe760b194baf552f93c7a4dc095f014a651a4e3a04ebf51c271cb3df3dbefe39df9ab6f89bfe8a1ab70998c6b4edd6d78f076a428b0c7db3b4278 8392 Packages
+ d3f8f0d66678c74192d22f10d17753769ab7d42b8f7aa9d1decae7cdfb39398df96f05fac801b2344f1024bedbda792d6c86329c64fb175dfbb10459fc16ced8 2416 Packages.gz

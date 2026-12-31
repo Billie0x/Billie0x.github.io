@@ -2,7 +2,7 @@
   "name": "Billie's Repo",
   "origin": "Billie's Repo",
   "label": "Billie's Repo",
-  "description": "Free iOS jailbreak tweaks by Billie, for Rootless and RootHide.",
+  "description": "iOS jailbreak tweaks by Billie, for Rootless and RootHide.",
   "suite": "stable",
   "version": "1.0",
   "codename": "ios",
@@ -16,20 +16,28 @@
   },
   "tweaks": {
     "com.tuggle.tweak": {
+      "name": "Tuggle",
       "summary": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
-      "banner": "assets/banners/tuggle-banner.jpg"
+      "art": "assets/banners/tuggle-featured.jpg",
+      "phone": "assets/phones/tuggle-phone.jpg"
     },
     "com.swallow.tweak": {
+      "name": "Swallow",
       "summary": "The Dynamic Island swallows the apps you swipe away. Eleven animations, and one tap brings them back.",
-      "banner": "assets/banners/swallow-banner.jpg"
+      "art": "assets/banners/swallow-featured.jpg",
+      "phone": "assets/phones/swallow-phone.jpg"
     },
     "com.billie.dropletbanner": {
+      "name": "DropletBanner",
       "summary": "Notifications drip out of the Dynamic Island or notch, and snap back in when you flick them up.",
-      "banner": "assets/banners/droplet-banner.jpg"
+      "art": "assets/banners/droplet-featured.jpg",
+      "phone": "assets/phones/droplet-phone.jpg"
     },
     "com.unsaid": {
+      "name": "Unsaid",
       "summary": "Slide the backspace key to take words back. Ten animations, and a swipe up undoes it.",
-      "banner": "assets/banners/unsaid-banner.jpg"
+      "art": "assets/banners/unsaid-featured.jpg",
+      "phone": "assets/phones/unsaid-phone.jpg"
     }
   }
 }

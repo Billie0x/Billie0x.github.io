@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Draws every banner and concept screen. Open with ?shot=<name>; render.ps1 saves them all.
-     Banners are 1052 x 592, concept screens 640 x 1280. -->
+     Banners are 1052 x 592, concept screens 640 x 1280, phones 824 x 1732. -->
 <meta charset="utf-8">
 <style>html,body{margin:0;overflow:hidden}svg{display:block}</style>
 <body></body>
@@ -16,6 +16,8 @@ const COMMON = `<defs>
 ${lin('redRoom', [[0, '#e8352b'], [.5, '#9c1420'], [1, '#3a0815']], .5, 1)}
 ${lin('blueRoom', [[0, '#4a6fd6'], [.55, '#1d3278'], [1, '#0a1130']], .6, 1)}
 ${lin('seaRoom', [[0, '#1fc0ff'], [.5, '#1676ff'], [1, '#1b2fd0']], .4, 1)}
+${lin('coralRoom', [[0, '#ff7466'], [.5, '#e23a3c'], [1, '#7a1226']], .5, 1)}
+${lin('paperSky', [[0, '#ffffff'], [1, '#f4eff0']])}
 ${lin('duskSky', [[0, '#120c2b'], [.4, '#4a1d52'], [.75, '#c24d55'], [1, '#f4a259']], .3, 1)}
 ${lin('nightSky', [[0, '#0a1a4a'], [.6, '#2b50b8'], [1, '#86a5ff']], .2, 1)}
 ${lin('waterSky', [[0, '#05224f'], [.55, '#0c62c9'], [1, '#5fd4ff']], .3, 1)}
@@ -63,13 +65,46 @@ const swallowArt = `<g transform="translate(38 0)">${sideCard(480, 262, 168, 420
 const dropletArt = droplet(776, 70, 190, 236, 64, 9) + island(776, 26, 190, 50) + notice(556, 372, 440, 1.5, 'Sam', 'It dripped out of the island');
 
 // Concept screens: a headline over the top of an iPhone, which is where all three tweaks live.
-const phone = (id, sky, inside, clock = true) => `<g transform="translate(60 330) scale(1.333)"><rect x="-11" y="-11" width="412" height="866" rx="65" fill="#07070a"/><rect x="-10" y="-10" width="410" height="864" rx="64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><clipPath id="${id}"><rect width="390" height="844" rx="54"/></clipPath><g clip-path="url(#${id})"><rect width="390" height="844" fill="url(#${sky})"/>${clock ? `<g fill="#fff" text-anchor="middle" ${FONT}><text x="195" y="${clock === true ? 112 : clock}" font-size="20" font-weight="600" opacity=".9">Thursday, December 31</text><text x="195" y="${(clock === true ? 112 : clock) + 92}" font-size="98" font-weight="700" letter-spacing="-3">9:41</text></g>` : ''}${inside}</g></g>`;
+const IN_PANEL = 'translate(60 330) scale(1.333)';
+const phone = (id, sky, inside, clock = true, place = IN_PANEL) => `<g transform="${place}"><rect x="-11" y="-11" width="412" height="866" rx="65" fill="#07070a"/><rect x="-10" y="-10" width="410" height="864" rx="64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><clipPath id="${id}"><rect width="390" height="844" rx="54"/></clipPath><g clip-path="url(#${id})"><rect width="390" height="844" fill="url(#${sky})"/>${clock ? `<g fill="#fff" text-anchor="middle" ${FONT}><text x="195" y="${clock === true ? 112 : clock}" font-size="20" font-weight="600" opacity=".9">Thursday, December 31</text><text x="195" y="${(clock === true ? 112 : clock) + 92}" font-size="98" font-weight="700" letter-spacing="-3">9:41</text></g>` : ''}${inside}</g></g>`;
 const panel = (room, head, body) => svg(640, 1280, `${COMMON}<rect width="640" height="1280" fill="url(#${room})"/>${body}<g ${FONT} fill="#fff" font-size="62" font-weight="800" text-anchor="middle" letter-spacing="-1">${head.map((l, i) => `<text x="320" y="${132 + i * 74}">${l}</text>`).join('')}</g>`);
 const pill = (x, y, text) => { const w = text.length * 8.6 + 34; return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="36" rx="18" fill="#15121a" opacity=".82"/><text x="${x}" y="${y + 24}" ${FONT} font-size="16" font-weight="700" fill="#fff" text-anchor="middle">${text}</text>`; };
 
+// Unsaid: a word crumbling to dust over a keyboard whose bottom letter row has become a ruler.
+const BACKSPACE = 'M9 5.500H20.500V18.500H9L3 12ZM11.700 9.200L17.300 14.800M17.300 9.200L11.700 14.800';
+const dust = (x, y, w, h, n = 70) => Array.from({ length: n }, (_, i) => {
+  const r = (k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); }; const a = r(1) ** .8, b = r(2), s = h * (.05 + (i % 5) * .018);
+  return `<rect x="${x + a * w * 1.18}" y="${y - h * .95 + b * h * 1.25 - a * h * .55}" width="${s}" height="${s}" rx="${s * .2}" transform="rotate(${i * 37} ${x + a * w} ${y})" fill="${i % 3 ? '#ff453a' : '#ff9d8f'}" opacity="${1 - a * .55}"/>`;
+}).join('');
+const keyboard = (x, y, w, at = .56, ruler = true) => {
+  const k = w / 10.6, h = k * 1.24, gap = k * .15, step = (w - gap) / 10, line = h + gap * 1.9;
+  const keys = (row, left, top) => [...row].map((c, i) => `<rect x="${left + i * step + gap / 2}" y="${top}" width="${step - gap}" height="${h}" rx="${k * .2}" fill="#fff"/><text x="${left + i * step + step / 2}" y="${top + h * .68}" font-size="${k * .6}" text-anchor="middle" fill="#1b1114">${c}</text>`).join('');
+  const top = y + line * 2, thumb = x + w * at, tw = k * 1.7;
+  const third = ruler ? `<rect x="${x + gap}" y="${top}" width="${w - gap * 2}" height="${h}" rx="${k * .28}" fill="#dcd3d6"/><rect x="${thumb}" y="${top}" width="${x + w - gap - thumb}" height="${h}" rx="${k * .28}" fill="#ff453a" opacity=".32"/>${Array.from({ length: 31 }, (_, i) => `<rect x="${x + k * .5 + i * (w - k) / 30}" y="${top + h * (i % 5 ? .36 : .25)}" width="${k * .05}" height="${h * (i % 5 ? .28 : .5)}" fill="#4a3338" opacity=".55"/>`).join('')}<rect x="${thumb}" y="${top - h * .06}" width="${tw}" height="${h * 1.12}" rx="${k * .3}" fill="#ff453a" filter="url(#lift)"/><svg x="${thumb + tw * .2}" y="${top + h * .16}" width="${tw * .6}" height="${h * .68}" viewBox="0 0 24 24"><path d="${BACKSPACE}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    : keys('ZXCVBNM', x + step * 1.5, top) + `<rect x="${x + w - step * 1.35}" y="${top}" width="${step * 1.25}" height="${h}" rx="${k * .2}" fill="#ff453a"/><svg x="${x + w - step * 1.1}" y="${top + h * .2}" width="${step * .75}" height="${h * .6}" viewBox="0 0 24 24"><path d="${BACKSPACE}" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<g ${FONT} font-weight="500">${keys('QWERTYUIOP', x + gap / 2, y)}${keys('ASDFGHJKL', x + gap / 2 + step / 2, y + line)}${third}<rect x="${x + gap}" y="${top + line}" width="${step * 2.3}" height="${h}" rx="${k * .2}" fill="#d3c9cc"/><rect x="${x + step * 2.6}" y="${top + line}" width="${step * 5}" height="${h}" rx="${k * .2}" fill="#fff"/><rect x="${x + step * 7.75}" y="${top + line}" width="${step * 2.15}" height="${h}" rx="${k * .2}" fill="#d3c9cc"/></g>`;
+};
+const typing = (x, y, s) => `<g ${FONT} font-size="${s}" font-weight="700" fill="#1b1114"><text x="${x}" y="${y}">Your haircut</text><text x="${x}" y="${y + s * 1.3}">looks <tspan fill="#ff453a">terr</tspan></text></g>${dust(x + s * 4.15, y + s * 1.3, s * 2, s)}`;
+const unsaidScreen = (y) => `<rect y="${y - 14}" width="390" height="500" fill="#e9e2e4"/>${typing(28, 150, 46)}${keyboard(4, y, 382)}${island(195, 12)}`;
+const drawerScreen = (y) => `<rect y="${y - 218}" width="390" height="700" fill="#e9e2e4"/><text x="28" y="118" ${FONT} font-size="34" font-weight="700" fill="#1b1114">Your haircut looks</text>${['terrible', 'like a bird lives in it', 'fine I guess'].map((w, i) => `<g transform="translate(12 ${y - 204 + i * 64})"><rect width="366" height="56" rx="17" fill="${i ? '#fff' : '#ff453a'}"/><text x="20" y="36" ${FONT} font-size="20" font-weight="600" fill="${i ? '#1b1114' : '#fff'}">${w}</text></g>`).join('')}${keyboard(4, y, 382, 0, false)}${island(195, 12)}`;
+const unsaidArt = `<g transform="translate(520 64)"><rect width="488" height="640" rx="52" fill="#fff" filter="url(#lift)"/>${typing(38, 92, 56)}<clipPath id="u"><path d="M0 206H488V588H0Z"/></clipPath><g clip-path="url(#u)"><rect y="206" width="488" height="440" fill="#e9e2e4"/>${keyboard(6, 224, 476)}</g></g>`;
+
 const TINT = { bulb: 'brass', lantern: 'crimson', tassel: 'crimson', shade: 'mint', classic: 'brass', moon: 'pearl', star: 'brass', planet: 'crimson', ufo: 'pearl', balloon: 'crimson', jellyfish: 'mint', crystal: 'mint', potion: 'crimson', skull: 'pearl', oni: 'crimson' };
 
+const SCREENS = {
+  tuggle: ['duskSky', island(195, 12) + lamp('bulb', 'brass', 332, 270, 1.7, 0) + pill(186, 344, 'Flashlight On'), true],
+  swallow: ['nightSky', sideCard(-96, 250, 150, 480) + sideCard(336, 250, 150, 480) + melting(195, 38, 124, 190, 690, 230, 15, chatLines(195, 330, 176, 52)) + island(195, 12), false],
+  droplet: ['waterSky', droplet(195, 40, 124, 150, 42, 6) + island(195, 12) + notice(12, 226, 366, 1, 'Sam', 'It dripped out of the island'), 380],
+  unsaid: ['paperSky', unsaidScreen(566), false],
+};
 const SHOTS = {
+  ...Object.fromEntries(Object.entries(SCREENS).map(([k, [sky, inside, clock]]) => [`${k}-phone`, () => svg(412, 866, COMMON + phone('p', sky, inside, clock, 'translate(11 11)'), 2)])),
+  'unsaid-banner': () => banner('coralRoom', unsaidArt, words('Unsaid', ['Slide to take', 'it back.'])),
+  'unsaid-featured': () => banner('coralRoom', unsaidArt, '', -238),
+  'unsaid-1': () => panel('coralRoom', ['Slide to', 'take it back'], phone('e', 'paperSky', unsaidScreen(420), false)),
+  'unsaid-2': () => panel('coralRoom', ['Ten ways', 'to go'], Array.from({ length: 10 }, (_, i) => `<svg x="${40 + i % 2 * 286}" y="${244 + Math.floor(i / 2) * 200}" width="274" height="192" viewBox="${7 + i % 5 * 200} ${7 + Math.floor(i / 5) * 145} 187 131"><image href="unsaid-animations.png" width="1000" height="293"/></svg>`).join('')),
+  'unsaid-3': () => panel('coralRoom', ['Changed', 'your mind?'], phone('g', 'paperSky', drawerScreen(420), false)),
+
   'tuggle-banner': () => banner('redRoom', tuggleArt, words('Tuggle', ['Pull the lamp.', 'Flip a switch.'])),
   'tuggle-featured': () => banner('redRoom', tuggleArt, '', -190),
   'swallow-banner': () => banner('blueRoom', swallowArt, words('Swallow', ['Swipe it up.', 'Watch it go.'])),

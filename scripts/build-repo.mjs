@@ -181,6 +181,19 @@ function updateDepictionVersion(file, version) {
   fs.writeFileSync(file, `${JSON.stringify(depiction, null, 2)}\n`, 'utf8');
 }
 
+// What the website shows for a tweak, also before its first .deb is here.
+function showcase(id, tweak) {
+  const has = (file) => fs.existsSync(path.join(root, file));
+  const depiction = `depictions/native/${id}/depiction.json`;
+  return {
+    id,
+    ...tweak,
+    icon: has(`assets/icons/${id}.png`) ? `assets/icons/${id}.png` : null,
+    tint: has(depiction) ? JSON.parse(fs.readFileSync(path.join(root, depiction), 'utf8')).tintColor || null : null,
+    depictionUrl: has(depiction) ? `./depictions/web/index.html?p=${encodeURIComponent(id)}` : null,
+  };
+}
+
 function main() {
   const debFiles = findDebFiles(debsDir);
   const stanzas = [];
@@ -244,9 +257,8 @@ function main() {
       section: fields.get('Section') || 'Tweaks',
       description: (fields.get('Description') || '').split('\n')[0],
       author: fields.get('Author') || fields.get('Maintainer') || config.maintainer,
-      summary: config.tweaks?.[pkgId]?.summary || null,
-      banner: config.tweaks?.[pkgId]?.banner || null,
       icon: hasIcon ? iconPath : null,
+
       filename: relPath,
       size: debBuf.length,
       hasDepiction: fs.existsSync(nativeDepictionPath),
@@ -311,6 +323,7 @@ function main() {
     updatedAt: new Date().toISOString(),
     packageCount: packagesSummary.length,
     packages: packagesSummary,
+    tweaks: Object.entries(config.tweaks || {}).map(([id, tweak]) => showcase(id, tweak)),
     support: config.support || null,
     social: config.social || {},
   };

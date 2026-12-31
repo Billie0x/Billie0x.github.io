@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
   "headerImage": "https://Billie0x.github.io/assets/banners/swallow-banner.jpg",
-  "tintColor": "#4C7DFF",
+  "tintColor": "#3F6CF0",
   "class": "DepictionTabView",
   "tabs": [
     {

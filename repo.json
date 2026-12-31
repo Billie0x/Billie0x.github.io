@@ -1,14 +1,14 @@
 {
   "name": "Billie's Repo",
-  "description": "Free iOS jailbreak tweaks by Billie, for Rootless and RootHide.",
+  "description": "iOS jailbreak tweaks by Billie, for Rootless and RootHide.",
   "baseUrl": "https://Billie0x.github.io",
   "architectures": [
     "iphoneos-arm",
     "iphoneos-arm64",
     "iphoneos-arm64e"
   ],
-  "updatedAt": "2026-12-31T06:56:53.451Z",
-  "packageCount": 6,
+  "updatedAt": "2026-12-31T08:07:39.674Z",
+  "packageCount": 8,
   "packages": [
     {
       "id": "com.swallow.tweak",
@@ -19,8 +19,6 @@
       "section": "Tweaks",
       "description": "The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.",
       "author": "Billie",
-      "summary": "The Dynamic Island swallows the apps you swipe away. Eleven animations, and one tap brings them back.",
-      "banner": "assets/banners/swallow-banner.jpg",
       "icon": "assets/icons/com.swallow.tweak.png",
       "filename": "debs/roothide/Swallow_1.5.1_roothide.deb",
       "size": 465870,
@@ -36,13 +34,26 @@
       "section": "Tweaks",
       "description": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
       "author": "Billie",
-      "summary": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
-      "banner": "assets/banners/tuggle-banner.jpg",
       "icon": "assets/icons/com.tuggle.tweak.png",
       "filename": "debs/roothide/Tuggle_1.6.0_roothide.deb",
       "size": 940928,
       "hasDepiction": true,
       "depictionUrl": "./depictions/web/index.html?p=com.tuggle.tweak"
+    },
+    {
+      "id": "com.unsaid",
+      "name": "Unsaid",
+      "version": "0.6.0",
+      "architecture": "iphoneos-arm64e",
+      "architectureLabel": "RootHide",
+      "section": "Tweaks",
+      "description": "Slide the backspace key to take words back. Drag left to mark text, drag right to keep it, let go to delete.",
+      "author": "Billie",
+      "icon": "assets/icons/com.unsaid.png",
+      "filename": "debs/roothide/Unsaid_0.6.0_roothide.deb",
+      "size": 219136,
+      "hasDepiction": true,
+      "depictionUrl": "./depictions/web/index.html?p=com.unsaid"
     },
     {
       "id": "com.billie.dropletbanner",
@@ -53,8 +64,6 @@
       "section": "Tweaks",
       "description": "Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.",
       "author": "Billie",
-      "summary": "Notifications drip out of the Dynamic Island or notch, and snap back in when you flick them up.",
-      "banner": "assets/banners/droplet-banner.jpg",
       "icon": "assets/icons/com.billie.dropletbanner.png",
       "filename": "debs/roothide/com.billie.dropletbanner_1.9.0_iphoneos-arm64e.deb",
       "size": 203502,
@@ -70,8 +79,6 @@
       "section": "Tweaks",
       "description": "The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.",
       "author": "Billie",
-      "summary": "The Dynamic Island swallows the apps you swipe away. Eleven animations, and one tap brings them back.",
-      "banner": "assets/banners/swallow-banner.jpg",
       "icon": "assets/icons/com.swallow.tweak.png",
       "filename": "debs/rootless/Swallow_1.5.1_rootless.deb",
       "size": 465996,
@@ -87,13 +94,26 @@
       "section": "Tweaks",
       "description": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
       "author": "Billie",
-      "summary": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
-      "banner": "assets/banners/tuggle-banner.jpg",
       "icon": "assets/icons/com.tuggle.tweak.png",
       "filename": "debs/rootless/Tuggle_1.6.0_rootless.deb",
       "size": 940908,
       "hasDepiction": true,
       "depictionUrl": "./depictions/web/index.html?p=com.tuggle.tweak"
+    },
+    {
+      "id": "com.unsaid",
+      "name": "Unsaid",
+      "version": "0.6.0",
+      "architecture": "iphoneos-arm64",
+      "architectureLabel": "Rootless",
+      "section": "Tweaks",
+      "description": "Slide the backspace key to take words back. Drag left to mark text, drag right to keep it, let go to delete.",
+      "author": "Billie",
+      "icon": "assets/icons/com.unsaid.png",
+      "filename": "debs/rootless/Unsaid_0.6.0_rootless.deb",
+      "size": 219332,
+      "hasDepiction": true,
+      "depictionUrl": "./depictions/web/index.html?p=com.unsaid"
     },
     {
       "id": "com.billie.dropletbanner",
@@ -104,13 +124,53 @@
       "section": "Tweaks",
       "description": "Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.",
       "author": "Billie",
-      "summary": "Notifications drip out of the Dynamic Island or notch, and snap back in when you flick them up.",
-      "banner": "assets/banners/droplet-banner.jpg",
       "icon": "assets/icons/com.billie.dropletbanner.png",
       "filename": "debs/rootless/com.billie.dropletbanner_1.9.0_iphoneos-arm64.deb",
       "size": 203690,
       "hasDepiction": true,
       "depictionUrl": "./depictions/web/index.html?p=com.billie.dropletbanner"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "com.tuggle.tweak",
+      "name": "Tuggle",
+      "summary": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
+      "art": "assets/banners/tuggle-featured.jpg",
+      "phone": "assets/phones/tuggle-phone.jpg",
+      "icon": "assets/icons/com.tuggle.tweak.png",
+      "tint": "#D92B2F",
+      "depictionUrl": "./depictions/web/index.html?p=com.tuggle.tweak"
+    },
+    {
+      "id": "com.swallow.tweak",
+      "name": "Swallow",
+      "summary": "The Dynamic Island swallows the apps you swipe away. Eleven animations, and one tap brings them back.",
+      "art": "assets/banners/swallow-featured.jpg",
+      "phone": "assets/phones/swallow-phone.jpg",
+      "icon": "assets/icons/com.swallow.tweak.png",
+      "tint": "#3F6CF0",
+      "depictionUrl": "./depictions/web/index.html?p=com.swallow.tweak"
+    },
+    {
+      "id": "com.billie.dropletbanner",
+      "name": "DropletBanner",
+      "summary": "Notifications drip out of the Dynamic Island or notch, and snap back in when you flick them up.",
+      "art": "assets/banners/droplet-featured.jpg",
+      "phone": "assets/phones/droplet-phone.jpg",
+      "icon": "assets/icons/com.billie.dropletbanner.png",
+      "tint": "#0F6BF0",
+      "depictionUrl": "./depictions/web/index.html?p=com.billie.dropletbanner"
+    },
+    {
+      "id": "com.unsaid",
+      "name": "Unsaid",
+      "summary": "Slide the backspace key to take words back. Ten animations, and a swipe up undoes it.",
+      "art": "assets/banners/unsaid-featured.jpg",
+      "phone": "assets/phones/unsaid-phone.jpg",
+      "icon": "assets/icons/com.unsaid.png",
+      "tint": "#D8371F",
+      "depictionUrl": "./depictions/web/index.html?p=com.unsaid"
     }
   ],
   "support": "https://github.com/Billie0x/Billie0x.github.io/issues",

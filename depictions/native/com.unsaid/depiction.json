@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
   "headerImage": "https://Billie0x.github.io/assets/banners/unsaid-banner.jpg",
-  "tintColor": "#FF453A",
+  "tintColor": "#D8371F",
   "class": "DepictionTabView",
   "tabs": [
     {
