@@ -1,0 +1,17 @@
+{
+  "name": "Billie's Repo",
+  "description": "Free iOS jailbreak tweaks supporting Rootless, RootHide, and Rootful.",
+  "baseUrl": "https://Billie0x.github.io",
+  "architectures": [
+    "iphoneos-arm",
+    "iphoneos-arm64",
+    "iphoneos-arm64e"
+  ],
+  "updatedAt": "2026-12-31T06:38:56.163Z",
+  "packageCount": 0,
+  "packages": [],
+  "support": "https://github.com/Billie0x/Billie0x.github.io/issues",
+  "social": {
+    "github": "https://github.com/Billie0x/Billie0x.github.io"
+  }
+}

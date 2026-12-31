@@ -1,0 +1,31 @@
+/Release
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/Packages
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/Packages.gz
+  Content-Type: application/gzip
+  Cache-Control: no-cache
+
+/Packages.bz2
+  Content-Type: application/x-bzip2
+  Cache-Control: no-cache
+
+/Packages.xz
+  Content-Type: application/x-xz
+  Cache-Control: no-cache
+
+/Packages.zst
+  Content-Type: application/zstd
+  Cache-Control: no-cache
+
+/sileo-featured.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/depictions/native/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *

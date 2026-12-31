@@ -1,0 +1,13 @@
+{
+  "class": "FeaturedBannersView",
+  "itemSize": "{263, 148}",
+  "itemCornerRadius": 12,
+  "banners": [
+    {
+      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+      "title": "Welcome to Billie's Repo",
+      "package": "com.example.sampletweak",
+      "hideShadow": false
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Package Depiction</title>
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <main class="container narrow">
+    <a class="back-link" href="../../index.html">&larr; Back to Repository</a>
+    <article id="depiction-root" class="card depiction-card">
+      <p class="muted">Loading depiction...</p>
+    </article>
+  </main>
+
+  <script>
+    (async () => {
+      const root = document.getElementById('depiction-root');
+      const params = new URLSearchParams(window.location.search);
+      const pkg = params.get('p');
+
+      if (!pkg) {
+        root.innerHTML = '<h1>No package selected</h1><p class="muted">Open this page from the repository package list.</p>';
+        return;
+      }
+
+      const safePkg = pkg.replace(/[^a-zA-Z0-9._-]/g, '');
+
+      try {
+        const res = await fetch(`../native/${safePkg}/depiction.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Depiction not found');
+        const data = await res.json();
+
+        document.title = `${safePkg} — Depiction`;
+        const parts = [];
+
+        if (data.headerImage) {
+          parts.push(`<img class="depiction-banner" src="${escapeAttr(data.headerImage)}" alt="${escapeAttr(safePkg)}" />`);
+        }
+
+        const tabs = Array.isArray(data.tabs) ? data.tabs : [];
+        if (tabs.length > 0) {
+          parts.push(`<div class="tabs" role="tablist">`);
+          tabs.forEach((tab, i) => {
+            parts.push(`<button class="tab-btn ${i === 0 ? 'active' : ''}" data-tab="${i}">${escapeHtml(tab.tabname || 'Tab')}</button>`);
+          });
+          parts.push(`</div>`);
+
+          tabs.forEach((tab, i) => {
+            parts.push(`<section class="tab-panel ${i === 0 ? 'active' : ''}" data-panel="${i}">`);
+            for (const view of tab.views || []) {
+              parts.push(renderView(view));
+            }
+            parts.push(`</section>`);
+          });
+        } else if (Array.isArray(data.views)) {
+          for (const view of data.views) {
+            parts.push(renderView(view));
+          }
+        }
+
+        root.innerHTML = parts.join('');
+        root.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = btn.dataset.tab;
+            root.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            root.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === idx));
+          });
+        });
+      } catch (err) {
+        root.innerHTML = `<h1>${escapeHtml(safePkg)}</h1><p class="muted">No native depiction JSON found yet at <code>depictions/native/${escapeHtml(safePkg)}/depiction.json</code>.</p>`;
+      }
+
+      function renderView(view) {
+        switch (view.class) {
+          case 'DepictionHeaderView':
+            return `<h1>${escapeHtml(view.title || '')}</h1>`;
+          case 'DepictionSubheaderView':
+            return `<h2>${escapeHtml(view.title || '')}</h2>`;
+          case 'DepictionMarkdownView':
+            return `<div class="md-block">${simpleMarkdown(view.markdown || '')}</div>`;
+          case 'DepictionSeparatorView':
+            return `<hr class="divider" />`;
+          case 'DepictionTableTextView':
+            return `<div class="info-row"><span>${escapeHtml(view.title || '')}</span><strong>${escapeHtml(view.text || '')}</strong></div>`;
+          case 'DepictionTableButtonView':
+            return `<a class="btn btn-secondary btn-block" href="${escapeAttr(view.action || '#')}" target="_blank" rel="noopener">${escapeHtml(view.title || 'Open')}</a>`;
+          case 'DepictionImageView':
+            return `<img class="depiction-img" src="${escapeAttr(view.URL || '')}" alt="" />`;
+          case 'DepictionScreenshotsView':
+            return `<div class="screenshots">${(view.screenshots || []).map((s) => `<img src="${escapeAttr(s.url || '')}" alt="${escapeAttr(s.accessibilityText || '')}" />`).join('')}</div>`;
+          default:
+            return '';
+        }
+      }
+
+      function simpleMarkdown(text) {
+        return escapeHtml(text)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/^- (.+)$/gm, '<li>$1</li>')
+          .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+          .replace(/\n\n+/g, '</p><p>')
+          .replace(/\n/g, '<br />');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+    })();
+  </script>
+</body>
+</html>

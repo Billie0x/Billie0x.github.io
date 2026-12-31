@@ -1,0 +1,63 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+  "tintColor": "#2CB1BC",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Sample Tweak"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "This is a sample **free** Sileo native depiction template.\n\nReplace this file or copy the folder to `depictions/native/<your.bundle.id>/depiction.json` when you upload a `.deb` package."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Compatibility"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "iOS Versions",
+          "text": "iOS 15.0 – 17.x"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architectures",
+          "text": "Rootless, RootHide, Rootful"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Source / Issues",
+          "action": "https://github.com/Billie0x/Billie0x.github.io/issues"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.0.0"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Initial free release\n- Rootless, RootHide, and Rootful support"
+        }
+      ]
+    }
+  ]
+}
