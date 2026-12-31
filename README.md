@@ -1,66 +1,47 @@
-# Free Sileo APT Repository
+# Billie's Repo
 
-A **100% free** Sileo repository template supporting:
+Free iOS jailbreak tweaks by Billie, for Rootless and RootHide. Add it to Sileo or Zebra:
 
-- **All Jailbreak Architectures:**
-  - **Rootless** (`iphoneos-arm64`) → `debs/rootless/`
-  - **RootHide** (`iphoneos-arm64e`) → `debs/roothide/`
-  - **Rootful** (`iphoneos-arm`) → `debs/rootful/`
-- **Depictions:** Sileo Native Depictions (JSON) + matching Web Depictions (HTML)
-- **Featured Banners:** `sileo-featured.json` + generated `CydiaIcon.png` and banner
-- **Automated Builds:** Pure Node.js APT index builder (`scripts/build-repo.mjs`) that generates `Packages`, `Packages.gz`, `Packages.bz2`, `Packages.xz`, `Packages.zst`, `Release`, and `repo.json`
-- **Free Hosting:** Ready for **GitHub Pages** (automatic via GitHub Actions) and **Cloudflare Pages** (`_headers`)
+```
+https://Billie0x.github.io
+```
 
----
+| Tweak | What it does |
+|---|---|
+| [Tuggle](https://github.com/Billie0x/Tuggle) | A pull lamp for your Lock Screen. Tug it to flip a switch. |
+| [Swallow](https://github.com/Billie0x/Swallow) | The Dynamic Island swallows the apps you swipe away. |
+| [DropletBanner](https://github.com/Billie0x/DropletBanner) | Notifications drip out of the Dynamic Island or notch. |
 
-## Quick Free Setup (GitHub Pages — 5 Minutes)
+## Updating a tweak
 
-1. **Create a free GitHub account** at github.com if you don't have one.
-2. **Create a new public repository** named `Billie0x.github.io` (must match `<your-github-username>.github.io` for a root user site).
-3. **Update `repo.config.json`** with your real email/maintainer details (configured for `https://Billie0x.github.io`) in:
-   - `repo.config.json`
-   - `sileo-featured.json`
-   - `depictions/native/com.example.sampletweak/depiction.json` (or remove the sample)
-4. **Upload/push all files** in this folder to the `main` branch of your GitHub repo.
-5. **Enable GitHub Pages:**
-   - Go to **Settings → Pages**
-   - Under **Build and deployment → Source**, choose **GitHub Actions**
-6. Your repo is live for free at:
-   ```
-   https://Billie0x.github.io
-   ```
-   Open it on your iPhone and tap **Add to Sileo**!
+1. Put the new `.deb` files in `debs/rootless/`, `debs/roothide/` or `debs/rootful/`, and remove the old ones.
+2. Add what changed to the Changelog tab in `depictions/native/<package id>/depiction.json`. The version number there updates itself.
+3. Push to `main`. GitHub Actions rebuilds the package lists and publishes the site.
 
----
+## Adding a tweak
 
-## Adding Packages (`.deb` files)
+Everything except the `.deb` is optional, but this is what gives a tweak its look:
 
-1. Drop your `.deb` file into the matching folder:
-   - `debs/rootless/` (`iphoneos-arm64`)
-   - `debs/roothide/` (`iphoneos-arm64e`)
-   - `debs/rootful/` (`iphoneos-arm`)
-2. *(Optional)* Add a Sileo native depiction by copying:
-   ```
-   depictions/native/com.example.sampletweak/depiction.json
-   ```
-   to:
-   ```
-   depictions/native/<your.package.id>/depiction.json
-   ```
-3. Push to GitHub. GitHub Actions automatically rebuilds `Packages*` and `Release` (including `.gz`, `.bz2`, `.xz`, `.zst`) and redeploys for free.
+| What | Where |
+|---|---|
+| Icon, square PNG | `assets/icons/<package id>.png` |
+| Banner, 1052 x 592 or larger | `assets/banners/` |
+| Short description and banner for the home page | `tweaks` in `repo.config.json` |
+| Page in Sileo and on the web | `depictions/native/<package id>/depiction.json` |
+| Banner on the Sileo home page | `sileo-featured.json` |
 
----
+`depictions/native/com.example.sampletweak` is a small depiction to copy.
 
-## Building Locally
+## Artwork
 
-If you want to test locally before pushing:
+The banners and concept screens are drawn in `design/art.html`. After changing it, run this on Windows:
+
+```powershell
+pwsh design/render.ps1
+```
+
+## Building locally
 
 ```bash
 node scripts/build-repo.mjs
-```
-
-To regenerate the icon and featured banner:
-
-```bash
-node scripts/generate-assets.mjs
 ```

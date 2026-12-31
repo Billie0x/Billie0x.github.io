@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
-  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
-  "tintColor": "#A78BFA",
+  "headerImage": "https://Billie0x.github.io/assets/banners/tuggle-banner.jpg",
+  "tintColor": "#D92B2F",
   "class": "DepictionTabView",
   "tabs": [
     {
@@ -9,19 +9,64 @@
       "class": "DepictionStackView",
       "views": [
         {
-          "class": "DepictionHeaderView",
-          "title": "Tuggle"
+          "class": "DepictionMarkdownView",
+          "markdown": "**Pull the lamp. Flip a switch.**\n\nTuggle hangs a pull lamp on your Lock Screen. Give it a tug and it clicks, lights up, and does whatever you chose."
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch."
+          "class": "DepictionSubheaderView",
+          "title": "Concept art",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{180, 360}",
+          "itemCornerRadius": 18,
+          "screenshots": [
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/tuggle-1.jpg",
+              "accessibilityText": "A bulb on a pull chain hanging over the Lock Screen, with the label Flashlight On"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/tuggle-2.jpg",
+              "accessibilityText": "The 15 lamp designs"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/tuggle-3.jpg",
+              "accessibilityText": "Three lamps hanging at different lengths: short, long and double pull"
+            }
+          ]
         },
         {
           "class": "DepictionSeparatorView"
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Information"
+          "title": "What it does",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Three pulls, three actions:** Set a short, long and double pull. Each can flip a switch such as Flashlight, Do Not Disturb, Dark Mode, Low Power Mode, Silent Mode or Wi-Fi, control your music, take a screenshot, lock the phone or respring.\n- **15 lamps:** From a plain bulb to a jellyfish, a UFO and an oni mask, in any color you like.\n- **Your own lamps:** Turn a picture or a GIF into a lamp. GIFs keep moving while they hang.\n- **Six cords:** Ball chain, plain cord, rope, vines, a gold chain, or fairy lights that shine while the lamp is on.\n- **Put it anywhere:** Drag the lamp around a live Lock Screen in Settings, or hold it on the real one until it buzzes.\n- **Presets and backup:** Save whole setups and share them as a .tuggle file."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Good to know",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Everything is in **Settings → Tuggle**.\n\nNot every iOS version has been tried on a real iPhone. If something goes wrong, enter your jailbreak's safe mode and remove Tuggle."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information",
+          "useBoldText": true
         },
         {
           "class": "DepictionTableTextView",
@@ -30,8 +75,13 @@
         },
         {
           "class": "DepictionTableTextView",
-          "title": "Architectures",
-          "text": "Rootless (arm64), RootHide (arm64e)"
+          "title": "iOS",
+          "text": "15 to 26"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Jailbreaks",
+          "text": "Rootless, RootHide"
         },
         {
           "class": "DepictionTableTextView",
@@ -39,9 +89,19 @@
           "text": "Free"
         },
         {
+          "class": "DepictionTableTextView",
+          "title": "Made by",
+          "text": "Billie"
+        },
+        {
           "class": "DepictionTableButtonView",
-          "title": "GitHub Releases",
+          "title": "All releases",
           "action": "https://github.com/Billie0x/Tuggle/releases"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report a bug",
+          "action": "https://github.com/Billie0x/Tuggle/issues"
         }
       ]
     },
@@ -51,11 +111,36 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "Version 1.6.0"
+          "title": "Version 1.6.0",
+          "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Added to Billie's Repo (Rootless & RootHide)"
+          "markdown": "- **Moving lamps:** make a lamp from a GIF and it keeps moving while it hangs.\n- **Four new cords:** rope, fairy lights, vines and a gold chain."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.5",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Any color** for the lamp, and a separate one for the cord.\n- **Easier to browse:** the 15 lamps are one row to swipe through.\n- Fixed the Notification Center switch."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.4",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Your own lamps** from any picture.\n- **Presets**, with import and export.\n- Every pull now turns the lamp on or off."
         }
       ]
     }

@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Draws every banner and concept screen. Open with ?shot=<name>; render.ps1 saves them all.
+     Banners are 1052 x 592, concept screens 640 x 1280. -->
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}svg{display:block}</style>
+<body></body>
+<script src="lamps.js"></script>
+<script>
+const FONT = `font-family="ui-rounded,'SF Pro Rounded','Segoe UI Variable Display','Segoe UI',sans-serif"`;
+const lin = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x2="${x2}" y2="${y2}">${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const rad = (id, stops) => `<radialGradient id="${id}">${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+const ALARM = 'M12 3A6 6 0 0 0 6 9V14L4 17H20L18 14V9A6 6 0 0 0 12 3ZM9.5 18.5A2.5 2.5 0 0 0 14.500 18.5Z';
+const SPEECH = 'M12 4C7 4 3 7.200 3 11.200C3 13.500 4.300 15.500 6.400 16.800L5.600 20L9.300 18.100C10.200 18.300 11 18.400 12 18.400C17 18.400 21 15.200 21 11.200S17 4 12 4Z';
+
+const COMMON = `<defs>
+${lin('redRoom', [[0, '#e8352b'], [.5, '#9c1420'], [1, '#3a0815']], .5, 1)}
+${lin('blueRoom', [[0, '#4a6fd6'], [.55, '#1d3278'], [1, '#0a1130']], .6, 1)}
+${lin('seaRoom', [[0, '#1fc0ff'], [.5, '#1676ff'], [1, '#1b2fd0']], .4, 1)}
+${lin('duskSky', [[0, '#120c2b'], [.4, '#4a1d52'], [.75, '#c24d55'], [1, '#f4a259']], .3, 1)}
+${lin('nightSky', [[0, '#0a1a4a'], [.6, '#2b50b8'], [1, '#86a5ff']], .2, 1)}
+${lin('waterSky', [[0, '#05224f'], [.55, '#0c62c9'], [1, '#5fd4ff']], .3, 1)}
+${rad('lampHalo', [[0, '#ffd373', .75], [.4, '#ffd373', .25], [1, '#ffd373', 0]])}
+${lin('melt', [[0, '#000'], [.12, '#0b1230'], [.34, '#5f83ef'], [.6, '#fff'], [1, '#fff']])}
+${lin('sideCard', [[0, '#c4d2ff'], [1, '#7f9cf5']])}
+${lin('dropFill', [[0, '#000'], [.3, '#0c2a66'], [.62, '#bfe6ff'], [1, '#fff']])}
+<filter id="lift" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".38"/></filter>
+</defs>`;
+
+const lamp = (d, color, x, len, size, tilt = 0, lit = true) => {
+  const w = 60 * size, cord = color === 'crimson' ? 'brass' : color;
+  return `<g transform="rotate(${tilt} ${x} -20)">${lit ? `<circle cx="${x}" cy="${len + 42 * size}" r="${95 * size}" fill="url(#lampHalo)"/>` : ''}
+  <path d="M${x} -20V${len}" stroke="${COLORS[cord]}" stroke-opacity=".55" stroke-width="${size * 1.1}"/>
+  <path d="M${x} -20V${len}" stroke="${COLORS[cord]}" stroke-width="${size * 4.2}" stroke-dasharray=".01 ${size * 5.8}" stroke-linecap="round"/>
+  <svg x="${x - w / 2}" y="${len}" width="${w}" height="${90 * size}" viewBox="0 0 60 90" overflow="visible">${draw(d, lit ? ['mask', 'shade', 'lit'] : ['mask', 'shade'], COLORS[color])}</svg></g>`;
+};
+
+const island = (x, y, w = 124, h = 36) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#000"/>`;
+
+// An app card on its way into the island: pinched at the top, full width at the bottom.
+const melting = (x, y, islandW, top, bottom, w, neck, content = '') => {
+  const h = top - y, l = x - w / 2, r = x + w / 2, a = islandW * .42;
+  const d = `M${x - a} ${y}C${x - neck} ${y + 4} ${x - neck} ${y + h * .3} ${x - neck} ${y + h * .42}C${x - neck} ${y + h * .8} ${l} ${y + h * .72} ${l} ${top + w * .28}V${bottom - 26}Q${l} ${bottom} ${l + 26} ${bottom}H${r - 26}Q${r} ${bottom} ${r} ${bottom - 26}V${top + w * .28}C${r} ${y + h * .72} ${x + neck} ${y + h * .8} ${x + neck} ${y + h * .42}C${x + neck} ${y + h * .3} ${x + neck} ${y + 4} ${x + a} ${y}Z`;
+  return `<path d="${d}" fill="url(#melt)" filter="url(#lift)"/>${content}`;
+};
+const chatLines = (x, y, w, gap) => [[0, .56, 0], [.34, .66, 1], [0, .74, 0], [.5, .5, 1], [0, .44, 0]].map(([o, len, mine], i) =>
+  `<rect x="${x - w / 2 + o * w}" y="${y + i * gap}" width="${len * w}" height="${gap * .66}" rx="${gap * .33}" fill="${mine ? '#4c7dff' : '#dfe4ee'}"/>`).join('');
+const sideCard = (x, y, w, h) => `<g filter="url(#lift)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="url(#sideCard)"/></g>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${x + 22}" y="${y + 34 + i * 46}" width="26" height="26" rx="7" fill="#2f55c9" opacity=".55"/><rect x="${x + 60}" y="${y + 41 + i * 46}" width="${w - 90 - i % 3 * 14}" height="11" rx="5.500" fill="#2f55c9" opacity=".3"/>`).join('')}`;
+
+// The drop that hangs from the island by a liquid neck.
+const droplet = (x, y, w, cy, r, neck, fill = 'url(#dropFill)', inner = '#1676ff') => {
+  const h = cy - r - y, a = w * .34;
+  return `<path d="M${x - a} ${y}C${x - neck} ${y + 3} ${x - neck} ${y + h * .35} ${x - neck} ${y + h * .55}C${x - neck} ${cy - r * .75} ${x - r} ${cy - r * .55} ${x - r} ${cy}A${r} ${r} 0 0 0 ${x + r} ${cy}C${x + r} ${cy - r * .55} ${x + neck} ${cy - r * .75} ${x + neck} ${y + h * .55}C${x + neck} ${y + h * .35} ${x + neck} ${y + 3} ${x + a} ${y}Z" fill="${fill}" filter="url(#lift)"/>
+  <svg x="${x - r * .55}" y="${cy - r * .5}" width="${r * 1.1}" height="${r * 1.1}" viewBox="0 0 24 24"><path d="${ALARM}" fill="${inner}"/></svg>`;
+};
+const notice = (x, y, w, s, title, text, tint = '#2fc25b', icon = SPEECH) => `<g transform="translate(${x} ${y})" filter="url(#lift)"><rect width="${w}" height="${72 * s}" rx="${25 * s}" fill="#fff" opacity=".95"/><rect x="${14 * s}" y="${15 * s}" width="${42 * s}" height="${42 * s}" rx="${11 * s}" fill="${tint}"/><svg x="${19 * s}" y="${20 * s}" width="${32 * s}" height="${32 * s}" viewBox="0 0 24 24"><path d="${icon}" fill="#fff"/></svg><g ${FONT} fill="#10131c"><text x="${68 * s}" y="${32 * s}" font-size="${16 * s}" font-weight="700">${title}</text><text x="${68 * s}" y="${53 * s}" font-size="${15 * s}" opacity=".75">${text}</text><text x="${w - 16 * s}" y="${31 * s}" font-size="${12.5 * s}" opacity=".5" text-anchor="end">now</text></g></g>`;
+
+const words = (name, lines) => `<g ${FONT} fill="#fff"><text x="64" y="${318 - lines.length * 20}" font-size="${name.length > 9 ? 78 : 112}" font-weight="800" letter-spacing="-2">${name}</text>${lines.map((l, i) => `<text x="68" y="${372 - lines.length * 20 + i * 42}" font-size="32" font-weight="600" opacity=".92">${l}</text>`).join('')}</g>`;
+// Banner art moves towards the middle when there are no words beside it.
+const banner = (room, art, text, shift) => svg(1052, 592, `${COMMON}<rect width="1052" height="592" fill="url(#${room})"/><g transform="translate(${text ? 0 : shift} 0)">${art}</g>${text || ''}`);
+
+const tuggleArt = lamp('jellyfish', 'mint', 962, 20, 2.1, 2) + lamp('oni', 'crimson', 590, 60, 2.2, -2) + lamp('bulb', 'brass', 785, 170, 3.4, 1.5);
+const swallowArt = `<g transform="translate(38 0)">${sideCard(480, 262, 168, 420) + sideCard(904, 262, 168, 420) + melting(776, 62, 190, 210, 640, 226, 24, chatLines(776, 350, 178, 48)) + island(776, 26, 190, 50)}</g>`;
+const dropletArt = droplet(776, 70, 190, 236, 64, 9) + island(776, 26, 190, 50) + notice(556, 372, 440, 1.5, 'Sam', 'It dripped out of the island');
+
+// Concept screens: a headline over the top of an iPhone, which is where all three tweaks live.
+const phone = (id, sky, inside, clock = true) => `<g transform="translate(60 330) scale(1.333)"><rect x="-11" y="-11" width="412" height="866" rx="65" fill="#07070a"/><rect x="-10" y="-10" width="410" height="864" rx="64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><clipPath id="${id}"><rect width="390" height="844" rx="54"/></clipPath><g clip-path="url(#${id})"><rect width="390" height="844" fill="url(#${sky})"/>${clock ? `<g fill="#fff" text-anchor="middle" ${FONT}><text x="195" y="${clock === true ? 112 : clock}" font-size="20" font-weight="600" opacity=".9">Thursday, December 31</text><text x="195" y="${(clock === true ? 112 : clock) + 92}" font-size="98" font-weight="700" letter-spacing="-3">9:41</text></g>` : ''}${inside}</g></g>`;
+const panel = (room, head, body) => svg(640, 1280, `${COMMON}<rect width="640" height="1280" fill="url(#${room})"/>${body}<g ${FONT} fill="#fff" font-size="62" font-weight="800" text-anchor="middle" letter-spacing="-1">${head.map((l, i) => `<text x="320" y="${132 + i * 74}">${l}</text>`).join('')}</g>`);
+const pill = (x, y, text) => { const w = text.length * 8.6 + 34; return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="36" rx="18" fill="#15121a" opacity=".82"/><text x="${x}" y="${y + 24}" ${FONT} font-size="16" font-weight="700" fill="#fff" text-anchor="middle">${text}</text>`; };
+
+const TINT = { bulb: 'brass', lantern: 'crimson', tassel: 'crimson', shade: 'mint', classic: 'brass', moon: 'pearl', star: 'brass', planet: 'crimson', ufo: 'pearl', balloon: 'crimson', jellyfish: 'mint', crystal: 'mint', potion: 'crimson', skull: 'pearl', oni: 'crimson' };
+
+const SHOTS = {
+  'tuggle-banner': () => banner('redRoom', tuggleArt, words('Tuggle', ['Pull the lamp.', 'Flip a switch.'])),
+  'tuggle-featured': () => banner('redRoom', tuggleArt, '', -190),
+  'swallow-banner': () => banner('blueRoom', swallowArt, words('Swallow', ['Swipe it up.', 'Watch it go.'])),
+  'swallow-featured': () => banner('blueRoom', swallowArt, '', -288),
+  'droplet-banner': () => banner('seaRoom', dropletArt, words('DropletBanner', ['Notifications that', 'drip from the island.'])),
+  'droplet-featured': () => banner('seaRoom', dropletArt, '', -250),
+
+  'tuggle-1': () => panel('redRoom', ['Pull the lamp,', 'flip a switch'], phone('a', 'duskSky', island(195, 12) + lamp('bulb', 'brass', 332, 270, 1.7, 0) + pill(186, 344, 'Flashlight On'))),
+  'tuggle-2': () => panel('redRoom', ['15 lamps, or', 'hang your own'], Object.keys(TINT).map((d, i) => `<svg x="${24 + i % 3 * 204}" y="${270 + Math.floor(i / 3) * 200}" width="184" height="184" viewBox="0 0 184 184"><rect width="184" height="184" rx="34" fill="#2a0610" opacity=".5"/>${lamp(d, TINT[d], 92, 16, 1.65)}</svg>`).join('')),
+  'tuggle-3': () => panel('redRoom', ['Three pulls,', 'three actions'], `<svg y="250" width="640" height="1030"><rect x="44" y="0" width="552" height="16" rx="8" fill="#e0ae4a"/><svg y="16" width="640" height="1014">` + [['star', 'brass', 118, 110, 'Short'], ['moon', 'pearl', 320, 590, 'Long'], ['planet', 'crimson', 522, 330, 'Double']].map(([d, c, x, y, t]) => lamp(d, c, x, y + 20, 2.5) + `<text x="${x}" y="${y + 290}" ${FONT} font-size="38" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`).join('') + '</svg></svg>'),
+
+  'swallow-1': () => panel('blueRoom', ['Swipe it up,', 'watch it go'], phone('b', 'nightSky', sideCard(-96, 250, 150, 480) + sideCard(336, 250, 150, 480) + melting(195, 38, 124, 190, 640, 230, 15, chatLines(195, 330, 176, 52)) + island(195, 12), false)),
+  'swallow-2': () => panel('blueRoom', ['Eleven', 'animations'], `${Array.from({ length: 11 }, (_, i) => { const c = i % 6, r = Math.floor(i / 6), sx = r ? 105 + c * 200 : 10 + c * 200, sy = r ? 310 : 10; const X = i < 9 ? 26 + i % 3 * 200 : 126 + (i - 9) * 200, Y = 262 + Math.floor(i / 3) * 248; return `<svg x="${X + 16}" y="${Y}" width="156" height="238" viewBox="${sx} ${sy} 190 290" preserveAspectRatio="xMidYMid meet"><image href="swallow-animations.png" width="1200" height="610"/></svg>`; }).join('')}`),
+  'swallow-3': () => panel('blueRoom', ['Make it', 'your own'], `<g transform="translate(60 330)"><rect x="-14" y="-14" width="548" height="1160" rx="78" fill="#07070a"/><clipPath id="s"><rect width="520" height="1065" rx="64"/></clipPath><image href="swallow-settings.png" width="520" height="1065" clip-path="url(#s)"/></g>`),
+
+  'droplet-1': () => panel('seaRoom', ['Banners drip', 'from the island'], phone('c', 'waterSky', droplet(195, 40, 124, 150, 42, 6) + island(195, 12) + notice(12, 226, 366, 1, 'Sam', 'It dripped out of the island'), 380)),
+  'droplet-2': () => panel('seaRoom', ['Flick it up,', 'it snaps back'], phone('d', 'waterSky', `<path d="M158 44C186 50 186 74 184 92C182 118 130 122 80 126H310C260 122 208 118 206 92C204 74 204 50 232 44Z" fill="#fff"/>` + island(195, 12, 132, 38) + notice(12, 122, 366, 1, 'Sam', 'Back up you go') + `<g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M195 290V222M171 246L195 222L219 246"/></g>`, 400)),
+  'droplet-3': () => panel('seaRoom', ['Tint the drop', 'your way'], [['Black', '#000', '#fff'], ['App icon', '#2fc25b', '#fff'], ['Custom', '#ff4f8b', '#fff']].map(([t, f, i], n) => { const y = 270 + n * 335; return droplet(200, y + 54, 210, y + 196, 74, 10, f, i) + island(200, y, 210, 58) + `<text x="336" y="${y + 212}" ${FONT} font-size="48" font-weight="700" fill="#fff">${t}</text>`; }).join('')),
+};
+const shot = new URLSearchParams(location.search).get('shot');
+document.body.innerHTML = SHOTS[shot]();
+</script>

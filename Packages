@@ -16,6 +16,7 @@ SHA512: 684077848d27e73c1c0df7621a4f3398472a8f1ee20046060cd574e2ebb1abe74303fbe5
 Description: The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.swallow.tweak
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.swallow.tweak/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.swallow.tweak.png
 
 Package: com.tuggle.tweak
 Name: Tuggle
@@ -35,6 +36,7 @@ SHA512: 6875f48e1fdc186b7e21ad724379d1e5242ef2e7b1d763603c4e80c92f9c0ffeb96b82c3
 Description: A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.tuggle.tweak
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.tuggle.tweak/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.tuggle.tweak.png
 
 Package: com.billie.dropletbanner
 Name: DropletBanner
@@ -56,6 +58,7 @@ SHA512: 4b9c55a683870e81cc5214f702858e8cf966232b337f1d4692904889b70ca1de5fbe932f
 Description: Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.billie.dropletbanner
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.billie.dropletbanner/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.billie.dropletbanner.png
 
 Package: com.swallow.tweak
 Name: Swallow
@@ -75,6 +78,7 @@ SHA512: 3000873d627c3aea71b0097019430b0e44ce823c5727105891787e0d218c0de78f5ee4ae
 Description: The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.swallow.tweak
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.swallow.tweak/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.swallow.tweak.png
 
 Package: com.tuggle.tweak
 Name: Tuggle
@@ -94,6 +98,7 @@ SHA512: 51b6b725c6e20f18721b2f44e180e5420af902291cfd02cc1072bce4cbb6f5ca30780479
 Description: A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.tuggle.tweak
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.tuggle.tweak/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.tuggle.tweak.png
 
 Package: com.billie.dropletbanner
 Name: DropletBanner
@@ -115,3 +120,4 @@ SHA512: 97f5c3175ea7d575fd8f9d99cd754f462711de0f4f3415372c0d57aa7c7883d679899313
 Description: Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions.
 Depiction: https://Billie0x.github.io/depictions/web/index.html?p=com.billie.dropletbanner
 SileoDepiction: https://Billie0x.github.io/depictions/native/com.billie.dropletbanner/depiction.json
+Icon: https://Billie0x.github.io/assets/icons/com.billie.dropletbanner.png

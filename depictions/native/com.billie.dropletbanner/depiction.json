@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
-  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
-  "tintColor": "#5B8DEF",
+  "headerImage": "https://Billie0x.github.io/assets/banners/droplet-banner.jpg",
+  "tintColor": "#1676FF",
   "class": "DepictionTabView",
   "tabs": [
     {
@@ -9,19 +9,64 @@
       "class": "DepictionStackView",
       "views": [
         {
-          "class": "DepictionHeaderView",
-          "title": "DropletBanner"
+          "class": "DepictionMarkdownView",
+          "markdown": "**Notifications that drip from the island.**\n\nEach banner stretches out of the Dynamic Island or notch as a liquid drop, then blooms into the normal iOS notification. Dismiss it and it is pulled back in."
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "Standalone Dynamic Island & notch droplet banner notification animation with magnetic swipe-up neck, gyro-reactive liquid curve, recoil pulse, bloom rim accents, color modes, presets, micro-haptics, live preview, and per-app exclusions."
+          "class": "DepictionSubheaderView",
+          "title": "Concept art",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{180, 360}",
+          "itemCornerRadius": 18,
+          "screenshots": [
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/droplet-1.jpg",
+              "accessibilityText": "A drop hanging from the Dynamic Island above a notification"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/droplet-2.jpg",
+              "accessibilityText": "A notification joined to the Dynamic Island by a liquid neck as it is flicked up"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/droplet-3.jpg",
+              "accessibilityText": "Three drops in black, app icon color and a custom color"
+            }
+          ]
         },
         {
           "class": "DepictionSeparatorView"
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Information"
+          "title": "What it does",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Magnetic swipe:** Drag a banner up and a liquid neck reaches down from the island to snap it back inside.\n- **Moves with your phone:** Tilt your iPhone and the drop leans with gravity. The motion sensor is only used while a drop is moving.\n- **Tint the drop:** Black, the color of the app's icon, or any color you pick. The notification itself stays as iOS made it.\n- **Physics presets:** Snappy, Liquid or Bouncy, or set the duration and elasticity yourself.\n- **Small touches:** The island pulses as the drop lets go, a rim of light traces the banner, and a haptic tick marks the snap.\n- **Stays out of the way:** Pauses in Low Power Mode and landscape, and skips any app you exclude."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Good to know",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Everything is in **Settings → DropletBanner**.\n\nChanges apply straight away, without a respring. Tap **Test Droplet Animation** to preview them."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information",
+          "useBoldText": true
         },
         {
           "class": "DepictionTableTextView",
@@ -30,8 +75,13 @@
         },
         {
           "class": "DepictionTableTextView",
-          "title": "Architectures",
-          "text": "Rootless (arm64), RootHide (arm64e)"
+          "title": "iOS",
+          "text": "15 and later"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Jailbreaks",
+          "text": "Rootless, RootHide"
         },
         {
           "class": "DepictionTableTextView",
@@ -39,9 +89,19 @@
           "text": "Free"
         },
         {
+          "class": "DepictionTableTextView",
+          "title": "Made by",
+          "text": "Billie"
+        },
+        {
           "class": "DepictionTableButtonView",
-          "title": "GitHub Releases",
+          "title": "All releases",
           "action": "https://github.com/Billie0x/DropletBanner/releases"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report a bug",
+          "action": "https://github.com/Billie0x/DropletBanner/issues"
         }
       ]
     },
@@ -51,11 +111,24 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "Version 1.9.0"
+          "title": "Version 1.9.0",
+          "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Added to Billie's Repo (Rootless & RootHide)"
+          "markdown": "- **Magnetic swipe-up neck** with a strength slider.\n- **Gyro-reactive curve** that sways as you tilt your iPhone.\n- The preview in Settings now follows your finger.\n- Fixed the settings page missing on rootless jailbreaks."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.8.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Color modes**, **physics presets** and the **bloom rim accent**.\n- **Island recoil pulse** and neck-snap haptic.\n- **Excluded Apps**, and auto-pause in Low Power Mode and landscape.\n- A live preview in Settings."
         }
       ]
     }

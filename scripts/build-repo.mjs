@@ -171,6 +171,16 @@ function compressFileWithTool(cmd, args, inputBuf, outPath) {
   return false;
 }
 
+// Keeps the Version row of a depiction the same as the package's.
+function updateDepictionVersion(file, version) {
+  const depiction = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const views = (depiction.tabs || [depiction]).flatMap((tab) => tab.views || []);
+  const row = views.find((v) => v.class === 'DepictionTableTextView' && v.title === 'Version');
+  if (!row || !version || row.text === version) return;
+  row.text = version;
+  fs.writeFileSync(file, `${JSON.stringify(depiction, null, 2)}\n`, 'utf8');
+}
+
 function main() {
   const debFiles = findDebFiles(debsDir);
   const stanzas = [];
@@ -213,7 +223,16 @@ function main() {
       }
     }
 
+    const iconPath = `assets/icons/${pkgId}.png`;
+    const hasIcon = fs.existsSync(path.join(root, iconPath));
+    if (hasIcon && !fields.has('Icon')) {
+      fields.set('Icon', `${baseUrl}/${iconPath}`);
+    }
+
     stanzas.push(formatStanza(fields));
+    if (fs.existsSync(nativeDepictionPath)) {
+      updateDepictionVersion(nativeDepictionPath, fields.get('Version'));
+    }
 
     const arch = fields.get('Architecture') || 'all';
     packagesSummary.push({
@@ -225,6 +244,9 @@ function main() {
       section: fields.get('Section') || 'Tweaks',
       description: (fields.get('Description') || '').split('\n')[0],
       author: fields.get('Author') || fields.get('Maintainer') || config.maintainer,
+      summary: config.tweaks?.[pkgId]?.summary || null,
+      banner: config.tweaks?.[pkgId]?.banner || null,
+      icon: hasIcon ? iconPath : null,
       filename: relPath,
       size: debBuf.length,
       hasDepiction: fs.existsSync(nativeDepictionPath),

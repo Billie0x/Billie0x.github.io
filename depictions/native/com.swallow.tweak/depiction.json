@@ -1,7 +1,7 @@
 {
   "minVersion": "0.1",
-  "headerImage": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
-  "tintColor": "#2CB1BC",
+  "headerImage": "https://Billie0x.github.io/assets/banners/swallow-banner.jpg",
+  "tintColor": "#4C7DFF",
   "class": "DepictionTabView",
   "tabs": [
     {
@@ -9,19 +9,64 @@
       "class": "DepictionStackView",
       "views": [
         {
-          "class": "DepictionHeaderView",
-          "title": "Swallow"
+          "class": "DepictionMarkdownView",
+          "markdown": "**Swallow feeds your apps to the Dynamic Island.**\n\nSwipe one away in the App Switcher and it melts, burns, shatters or folds its way in. Pinch, and they all go."
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back, or make the island spit one out."
+          "class": "DepictionSubheaderView",
+          "title": "Concept art",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemSize": "{180, 360}",
+          "itemCornerRadius": 18,
+          "screenshots": [
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/swallow-1.jpg",
+              "accessibilityText": "An app card being pulled into the Dynamic Island"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/swallow-2.jpg",
+              "accessibilityText": "The eleven animations: Liquid, Vortex, Noodles, Pixels, Ink, Fold, Burn, Shatter, Genie, Glitch and Smoke"
+            },
+            {
+              "url": "https://Billie0x.github.io/assets/concepts/swallow-3.jpg",
+              "accessibilityText": "Swallow's settings page with a live preview"
+            }
+          ]
         },
         {
           "class": "DepictionSeparatorView"
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "Information"
+          "title": "What it does",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Eleven animations:** Liquid, Vortex, Noodles, Pixels, Ink, Fold, Burn, Shatter, Genie, Glitch and Smoke. Pick one, set one per app, or let Surprise Me choose.\n- **Four motions:** Smooth, Bounce, Elastic and Snap change how the cards move. Each works with every animation.\n- **Pinch to close all:** Pinch the cards together with two fingers and let go. Spread your fingers to cancel.\n- **Bring them back:** For five seconds after closing all, one tap pours every card back out.\n- **Spit it back:** Swiped the wrong app? Touch and hold the island within eight seconds.\n- **Black hole and full belly:** Cards can circle the island before they go in, and the island grows with every app until it burps.\n- **Keeps the music:** Closing all leaves the app that is playing audio."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Good to know",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Everything is in **Settings → Swallow**.\n\nNo Dynamic Island? The cards go into the notch, or into a small drop at the top edge.\n\nSwallow is in beta, and not every iOS version has been tried on a real iPhone. If something goes wrong, enter your jailbreak's safe mode and remove Swallow."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Information",
+          "useBoldText": true
         },
         {
           "class": "DepictionTableTextView",
@@ -30,8 +75,13 @@
         },
         {
           "class": "DepictionTableTextView",
-          "title": "Architectures",
-          "text": "Rootless (arm64), RootHide (arm64e)"
+          "title": "iOS",
+          "text": "15 to 26"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Jailbreaks",
+          "text": "Rootless, RootHide"
         },
         {
           "class": "DepictionTableTextView",
@@ -39,9 +89,19 @@
           "text": "Free"
         },
         {
+          "class": "DepictionTableTextView",
+          "title": "Made by",
+          "text": "Billie"
+        },
+        {
           "class": "DepictionTableButtonView",
-          "title": "GitHub Releases",
+          "title": "All releases",
           "action": "https://github.com/Billie0x/Swallow/releases"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report a bug",
+          "action": "https://github.com/Billie0x/Swallow/issues"
         }
       ]
     },
@@ -51,11 +111,36 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "Version 1.5.1 (beta)"
+          "title": "Version 1.5.1",
+          "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- Added to Billie's Repo (Rootless & RootHide)"
+          "markdown": "- Fixed a second island showing behind the real one while it was in use, such as during a screen recording."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.5.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Spit it back**, **Black hole** and **Full belly**.\n- **An animation per app**, and liquid, smoke and embers in the app's own color.\n- **Sounds** for every animation, off at first.\n- **Stats:** how many apps it has swallowed, and its favorite snack."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Version 1.4",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Five more animations: Burn, Shatter, Genie, Glitch and Smoke.\n- Four motions: Smooth, Bounce, Elastic and Snap.\n- Text on the cards stays straight in Shatter and Burn."
         }
       ]
     }

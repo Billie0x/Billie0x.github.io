@@ -1,132 +1,106 @@
-(async () => {
-  const repoUrlEl = document.getElementById('repo-url');
-  const copyBtn = document.getElementById('copy-btn');
-  const grid = document.getElementById('packages-grid');
-  const countBadge = document.getElementById('pkg-count');
-  const searchInput = document.getElementById('search-input');
-  const filterBtns = document.querySelectorAll('.filter-btn');
+import { downloads, escapeHtml, groupTweaks, loadRepo } from './common.js';
 
-  let repoUrl = window.location.origin !== 'null'
-    ? window.location.href.replace(/\/index\.html.*$/, '').replace(/\/+$/, '')
-    : 'https://Billie0x.github.io';
+const $ = (id) => document.getElementById(id);
+let repoUrl = 'https://Billie0x.github.io';
+let tweaks = [];
 
-  let allPackages = [];
-  let activeArch = 'all';
+function card(t) {
+  const page = t.depictionUrl || `./${t.filename}`;
+  return `<article class="tweak">
+    ${t.banner ? `<a class="tweak-banner" href="${escapeHtml(page)}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(t.banner)}" alt="" width="1578" height="888" /></a>` : ''}
+    <div class="tweak-body">
+      ${t.icon ? `<img class="tweak-icon" src="${escapeHtml(t.icon)}" alt="" width="60" height="60" />` : ''}
+      <div class="tweak-name"><h3><a href="${escapeHtml(page)}">${escapeHtml(t.name)}</a></h3><span>Version ${escapeHtml(t.version)}</span></div>
+      <p>${escapeHtml(t.summary || t.description)}</p>
+      <a class="btn btn-main" href="${escapeHtml(page)}">See ${escapeHtml(t.name)}</a>
+      <div class="files">${downloads(t, './')}</div>
+    </div>
+  </article>`;
+}
 
+function render() {
+  const q = $('search-input').value.trim().toLowerCase();
+  const found = tweaks.filter((t) => `${t.name} ${t.id} ${t.description}`.toLowerCase().includes(q));
+  $('packages').innerHTML = found.length
+    ? found.map(card).join('')
+    : `<p>${tweaks.length ? 'No tweak matches that search. Try a shorter word.' : 'No tweaks here yet.'}</p>`;
+}
+
+function links() {
+  $('repo-url').textContent = repoUrl;
+  $('add-sileo').href = `sileo://source/${repoUrl}`;
+  $('add-zebra').href = `zbra://sources/add/${repoUrl}`;
+  $('add-installer').href = `installer://add/repo=${repoUrl}`;
+  $('add-cydia').href = `cydia://url/https://cydia.saurik.com/api/share#?source=${encodeURIComponent(repoUrl)}`;
+}
+
+$('copy-btn').addEventListener('click', async () => {
+  const button = $('copy-btn');
   try {
-    const res = await fetch('./repo.json', { cache: 'no-store' });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.name) {
-        document.title = data.name;
-        document.getElementById('repo-name').textContent = data.name;
-      }
-      if (data.description) {
-        document.getElementById('repo-desc').textContent = data.description;
-      }
-      if (data.baseUrl) {
-        repoUrl = data.baseUrl.replace(/\/+$/, '');
-      }
-      if (data.updatedAt) {
-        document.getElementById('updated-at').textContent = `Updated ${new Date(data.updatedAt).toLocaleDateString()}`;
-      }
-      allPackages = Array.isArray(data.packages) ? data.packages : [];
-    }
+    await navigator.clipboard.writeText(repoUrl);
+    button.textContent = 'Copied';
   } catch {
-    // Running locally via file:// fallback
+    getSelection().selectAllChildren($('repo-url'));
+    button.textContent = 'Selected';
   }
+  setTimeout(() => (button.textContent = 'Copy'), 1600);
+});
+$('search-input').addEventListener('input', render);
 
-  repoUrlEl.textContent = repoUrl;
-  const encoded = encodeURIComponent(repoUrl);
-  document.getElementById('add-sileo').href = `sileo://source/${repoUrl}`;
-  document.getElementById('add-zebra').href = `zbra://sources/add/${repoUrl}`;
-  document.getElementById('add-installer').href = `installer://add/repo=${repoUrl}`;
-  document.getElementById('add-cydia').href = `cydia://url/https://cydia.saurik.com/api/share#?source=${encoded}`;
+// The lamp. Click it, or pull it down and let go.
+const lamp = $('lamp');
+const root = document.documentElement;
+const showState = () => lamp.setAttribute('aria-pressed', String(root.dataset.lights === 'on'));
+function toggleLights() {
+  root.dataset.lights = root.dataset.lights === 'on' ? 'off' : 'on';
+  try { localStorage.setItem('lights', root.dataset.lights); } catch { /* storage is off */ }
+  showState();
+  lamp.classList.remove('swinging');
+  void lamp.offsetWidth; // starts the swing again
+  lamp.classList.add('swinging');
+}
+let startY = null;
+let dragged = false;
+lamp.addEventListener('pointerdown', (e) => {
+  startY = e.clientY;
+  dragged = false;
+  lamp.setPointerCapture(e.pointerId);
+  lamp.classList.add('pulling');
+});
+lamp.addEventListener('pointermove', (e) => {
+  if (startY === null) return;
+  const pull = Math.max(0, Math.min(90, (e.clientY - startY) * 0.7));
+  if (pull > 6) dragged = true;
+  lamp.style.setProperty('--pull', `${pull}px`);
+});
+function letGo(e) {
+  if (startY === null) return;
+  const far = e.type === 'pointerup' && e.clientY - startY > 36;
+  startY = null;
+  lamp.classList.remove('pulling');
+  lamp.style.setProperty('--pull', '0px');
+  if (dragged && far) toggleLights();
+}
+lamp.addEventListener('pointerup', letGo);
+lamp.addEventListener('pointercancel', letGo);
+lamp.addEventListener('click', () => {
+  if (!dragged) toggleLights();
+  dragged = false;
+});
+showState();
 
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(repoUrl);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => (copyBtn.textContent = 'Copy URL'), 1500);
-    } catch {
-      copyBtn.textContent = 'Select URL';
-      setTimeout(() => (copyBtn.textContent = 'Copy URL'), 1500);
-    }
-  });
-
-  function archBadgeClass(arch) {
-    if (arch === 'iphoneos-arm64') return 'arch-rootless';
-    if (arch === 'iphoneos-arm64e') return 'arch-roothide';
-    if (arch === 'iphoneos-arm') return 'arch-rootful';
-    return '';
-  }
-
-  function formatSize(bytes) {
-    if (!bytes) return '';
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function render() {
-    const query = searchInput.value.trim().toLowerCase();
-    const filtered = allPackages.filter((p) => {
-      const archMatch = activeArch === 'all' || p.architecture === activeArch || p.architecture === 'all';
-      const queryMatch =
-        !query ||
-        (p.name || '').toLowerCase().includes(query) ||
-        (p.id || '').toLowerCase().includes(query) ||
-        (p.description || '').toLowerCase().includes(query);
-      return archMatch && queryMatch;
-    });
-
-    countBadge.textContent = String(filtered.length);
-
-    if (filtered.length === 0) {
-      grid.innerHTML = allPackages.length === 0
-        ? `<div class="card empty-state">
-            <h3>No packages uploaded yet</h3>
-            <p class="muted">Drop your <code>.deb</code> files into <code>debs/rootless/</code>, <code>debs/roothide/</code>, or <code>debs/rootful/</code> and push to GitHub to auto-build for free.</p>
-          </div>`
-        : `<div class="card empty-state">
-            <h3>No matching packages</h3>
-            <p class="muted">Try clearing your search or choosing a different architecture filter.</p>
-          </div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map((p) => {
-        const href = p.depictionUrl || `./${p.filename}`;
-        return `
-          <a class="card pkg-card" href="${escapeHtml(href)}">
-            <div class="pkg-head">
-              <h3 class="pkg-name">${escapeHtml(p.name)}</h3>
-              <span class="pkg-version">v${escapeHtml(p.version)}</span>
-            </div>
-            <p class="pkg-desc">${escapeHtml(p.description || 'No description provided.')}</p>
-            <div class="pkg-meta">
-              <span class="arch-pill ${archBadgeClass(p.architecture)}">${escapeHtml(p.architectureLabel || p.architecture)}</span>
-              <span>${escapeHtml(formatSize(p.size))}</span>
-            </div>
-          </a>
-        `;
-      })
-      .join('');
-  }
-
-  searchInput.addEventListener('input', render);
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeArch = btn.dataset.arch;
-      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      render();
-    });
-  });
-
+links();
+try {
+  const repo = await loadRepo('./');
+  repoUrl = (repo.baseUrl || repoUrl).replace(/\/+$/, '');
+  links();
+  $('repo-name').textContent = repo.name;
+  $('repo-desc').textContent = repo.description;
+  if (repo.support) $('support').href = repo.support;
+  if (repo.updatedAt) $('updated-at').textContent = `Updated ${new Date(repo.updatedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}`;
+  tweaks = groupTweaks(repo.packages);
+  $('search-input').hidden = tweaks.length < 6;
   render();
-})();
+} catch {
+  $('packages').innerHTML = '<p>The tweak list didn\u2019t load. Check your connection and reload the page.</p>';
+}

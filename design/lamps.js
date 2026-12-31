@@ -1,0 +1,129 @@
+// Tuggle's lamps, from the tweak's own artwork (tools/art/art.html).
+const DEFS = `<defs>
+<radialGradient id="ball" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+<linearGradient id="tube"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".28" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<linearGradient id="gold"><stop offset="0" stop-color="#8a5a14"/><stop offset=".3" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#dda33c"/><stop offset="1" stop-color="#7a4c0c"/></linearGradient>
+<linearGradient id="dark"><stop offset="0" stop-color="#17131a"/><stop offset=".3" stop-color="#5c5263"/><stop offset="1" stop-color="#120e14"/></linearGradient>
+<radialGradient id="glass" cx=".35" cy=".4" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#dfe8f2" stop-opacity=".2"/><stop offset="1" stop-color="#8fa2b8" stop-opacity=".5"/></radialGradient>
+<radialGradient id="warm" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ff9d2e" stop-opacity=".55"/></radialGradient>
+<radialGradient id="inner" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity=".08"/></radialGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<linearGradient id="cork"><stop offset="0" stop-color="#6e4522"/><stop offset=".35" stop-color="#d9a56b"/><stop offset="1" stop-color="#5a3517"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#9fe8ff" stop-opacity=".35"/><stop offset="1" stop-color="#3f8fb8" stop-opacity=".6"/></radialGradient>
+<mask id="behind" maskUnits="userSpaceOnUse" x="-20" y="-20" width="100" height="130"><rect x="-20" y="-20" width="100" height="130" fill="#fff"/><path d="M13 36A17 17 0 0 1 47 36Z" fill="#000"/></mask>
+</defs>`;
+const GLASS = 'M22 19C22 29 10 35 10 51A20 20 0 0 0 50 51C50 35 38 29 38 19Z';
+const PAPER = 'M19 9H41C51 15 54 25 54 34S51 53 41 59H19C9 53 6 43 6 34S9 15 19 9Z';
+const SKIRT = 'M22 25C20 40 18 60 16 82Q23 86 30 84Q37 86 44 82C42 60 40 40 38 25Z';
+const SHADE = 'M21 13Q30 8 39 13C42 26 50 33 55 45Q30 53 5 45C10 33 18 26 21 13Z';
+const ribs = [15, 22, 30, 38, 46, 53].map(y => `<path d="M${7 + Math.abs(34 - y) * .25} ${y}Q30 ${y + 4} ${53 - Math.abs(34 - y) * .25} ${y}" stroke="#000" stroke-opacity=".28" fill="none"/>`).join('');
+const strands = [19.5, 23, 26.5, 30, 33.5, 37, 40.5].map((x, i) => `<path d="M${30 + (x - 30) * .7} 27Q${30 + (x - 30) * .9} 55 ${30 + (x - 30) * 1.12} 82" stroke="${i % 2 ? '#fff' : '#000'}" stroke-opacity="${i % 2 ? .3 : .35}" stroke-width="1.1" fill="none"/>`).join('');
+
+// Shared pieces for the figures.
+const CAP = '<rect x="26" y="0" width="8" height="9" rx="2.500" fill="url(#gold)"/>';
+const poly = pts => 'M' + pts.map(p => p.map(v => +v.toFixed(2)).join(' ')).join('L') + 'Z';
+const starPts = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R;
+  return [cx + d * Math.cos(a), cy + d * Math.sin(a)];
+});
+const STAR = starPts(30, 38, 30, 13.5);
+const facets = STAR.map((p, i) => `<path d="${poly([[30, 38], p, STAR[(i + 1) % 10]])}" fill="${i % 2 ? '#000' : '#fff'}" opacity="${[.42, .3, .1, .12, .06, .3, .2, .42, .5, .22][i]}"/>`).join('');
+const MOON = 'M31 8A25 25 0 1 0 54 42A21 21 0 1 1 31 8Z';
+const LITTLE = poly(starPts(33, 33, 8, 3.6));
+const RING = '<ellipse cx="30" cy="36" rx="26" ry="7" fill="none"';
+const SAUCER = 'M2 32Q8 23 30 23T58 32Q50 43 30 43T2 32Z';
+const BELL = 'M7 34C7 16 17 8 30 8S53 16 53 34Q49.500 39 45.400 34.500Q41.500 39.500 37.700 34.500Q34 39.500 30 34.500Q26 39.500 22.300 34.500Q18.500 39.500 14.600 34.500Q10.500 39 7 34Z';
+const ARMS = [['M14 38Q9 48 14 57T12 74', 2], ['M22 38Q27 50 21 60T23 82', 3], ['M30 38Q24 52 31 64T29 86', 3.4], ['M38 38Q44 50 37 60T39 80', 3], ['M46 38Q51 47 46 56T49 72', 2]];
+const arms = (c, extra = '') => ARMS.map(([d, w]) => `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"${extra}/>`).join('');
+const GEM = 'M30 10L48 24L44 62L30 85L16 62L12 24Z';
+const LIQUID = 'M8.900 48Q20 43 30 48T51.100 48A21.500 21.500 0 1 1 8.900 48Z';
+const FLASK = 'M24 15V31A23 23 0 1 0 36 31V15Z';
+const SKULL = 'M30 9C14 9 7 20 7 33C7 42 11 47 16 50V58Q16 63 21 63H39Q44 63 44 58V50C49 47 53 42 53 33C53 20 46 9 30 9Z';
+const EYES = '<path d="M13 35Q14 28 20 28.500T26 36Q24 42 19 41.500T13 35Z"/><path d="M47 35Q46 28 40 28.500T34 36Q36 42 41 41.500T47 35Z"/>';
+const FACE = 'M12 24Q30 13 48 24Q54 40 46 55Q40 68 30 71Q20 68 14 55Q6 40 12 24Z';
+const HORNS = '<path d="M13 27Q2 18 6 2Q11 14 24 19Z"/><path d="M47 27Q58 18 54 2Q49 14 36 19Z"/>';
+const GLARE = '<path d="M14 35L26 39.500Q23 45 18.500 43T14 35Z"/><path d="M46 35L34 39.500Q37 45 41.500 43T46 35Z"/>';
+const GRIN = 'M17 54Q30 49 43 54Q40 64 30 65Q20 64 17 54Z';
+const BALLOON = 'M30 7C12 7 5 19 5 30C5 44 20 53 24 62H36C40 53 55 44 55 30C55 19 48 7 30 7Z';
+
+const ART = {
+  classic: {
+    mask: c => `<circle cx="30" cy="21" r="14" fill="${c}"/>`,
+    shade: `<circle cx="30" cy="21" r="14" fill="url(#ball)"/><rect x="26" y="0" width="8" height="8" rx="2" fill="url(#gold)"/><ellipse cx="25" cy="14" rx="4" ry="2.6" fill="#fff" opacity=".75" transform="rotate(-35 25 14)"/>`,
+    lit: `<circle cx="30" cy="21" r="14" fill="url(#inner)"/>` },
+  bulb: {
+    mask: c => `<rect x="21" y="3" width="18" height="17" rx="3" fill="${c}"/>`,
+    shade: `<path d="${GLASS}" fill="url(#glass)" stroke="#fff" stroke-opacity=".6"/><path d="M26 20L25 40M34 20L35 40" stroke="#6b6157" stroke-width="1.1"/><path d="M25 40Q23 52 26.5 52T28.5 42T31.5 42T33.5 52T35 40" stroke="#a8652a" stroke-width="1.4" fill="none"/><rect x="21" y="3" width="18" height="17" rx="3" fill="url(#tube)"/><path d="M21 8.500H39M21 12.500H39M21 16.500H39" stroke="#000" stroke-opacity=".4" stroke-width="1.3"/><rect x="26" y="0" width="8" height="4" rx="1.500" fill="url(#dark)"/><path d="M16 46Q17 39 21 35" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none" opacity=".8"/>`,
+    lit: `<path d="${GLASS}" fill="url(#warm)"/><path d="M25 40Q23 52 26.5 52T28.5 42T31.5 42T33.5 52T35 40" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M16 46Q17 39 21 35" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>` },
+  lantern: {
+    mask: c => `<path d="${PAPER}" fill="${c}"/>`,
+    shade: `<path d="${PAPER}" fill="url(#tube)" opacity=".75"/>${ribs}<rect x="18" y="4" width="24" height="6" rx="2" fill="url(#dark)"/><rect x="18" y="58" width="24" height="6" rx="2" fill="url(#dark)"/><path d="M18 9.500H42M18 58.500H42" stroke="#e0ae4a"/><path d="M27 0H33L35 5H25Z" fill="url(#gold)"/><path d="M30 64V69" stroke="#e0ae4a" stroke-width="1.500"/><path d="M27.500 69H32.500L34 86H26Z" fill="url(#gold)"/>`,
+    lit: `<path d="${PAPER}" fill="url(#inner)"/><path d="${PAPER}" fill="#ffb84d" opacity=".22"/>` },
+  tassel: {
+    mask: c => `<path d="${SKIRT}" fill="${c}"/><circle cx="30" cy="16" r="9" fill="${c}"/>`,
+    shade: `<path d="${SKIRT}" fill="url(#tube)" opacity=".55"/><path d="${SKIRT}" fill="url(#fade)"/>${strands}<circle cx="30" cy="16" r="9" fill="url(#ball)"/><path d="M23 12Q30 18 37 12M22 17Q30 23 38 17" stroke="#000" stroke-opacity=".3" fill="none"/><rect x="21.500" y="23" width="17" height="6" rx="2.500" fill="url(#gold)"/><rect x="26" y="1" width="8" height="7" rx="2.500" fill="url(#gold)"/>`,
+    lit: `<path d="${SKIRT}" fill="url(#beam)"/><circle cx="30" cy="16" r="9" fill="url(#inner)"/><rect x="21.5" y="23" width="17" height="6" rx="2.500" fill="#fff3c4" opacity=".75"/>` },
+  shade: {
+    mask: c => `<path d="${SHADE}" fill="${c}"/>`,
+    shade: `<circle cx="30" cy="50" r="9" fill="#e9e6e1"/><circle cx="30" cy="50" r="9" fill="url(#ball)" opacity=".7"/><path d="${SHADE}" fill="url(#tube)" opacity=".8"/><path d="M5 45Q30 53 55 45L54 42Q30 50 6 42Z" fill="url(#gold)"/><path d="M25 12C24 28 19 34 17 46M35 12C36 28 41 34 43 46" stroke="#000" stroke-opacity=".22" fill="none"/><rect x="24" y="4" width="12" height="8" rx="2.500" fill="url(#gold)"/><rect x="27" y="0" width="6" height="5" rx="1.500" fill="url(#dark)"/>`,
+    lit: `<path d="M8 47Q30 54 52 47L60 90H0Z" fill="url(#beam)"/><path d="${SHADE}" fill="url(#inner)" opacity=".7"/><circle cx="30" cy="51" r="9" fill="url(#warm)"/><circle cx="30" cy="52" r="5" fill="#fff"/>` },
+  moon: {
+    mask: c => `<path d="${MOON}" fill="${c}"/>`,
+    shade: `<path d="${MOON}" fill="url(#ball)" opacity=".8"/><g fill="#000" opacity=".2"><circle cx="13" cy="35" r="3.500"/><circle cx="20" cy="48" r="2.600"/><circle cx="17" cy="23" r="2"/><circle cx="33" cy="54" r="2.800"/><circle cx="11.500" cy="43" r="1.300"/></g><path d="M12 25Q17 14 26 11" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".7"/><path d="M33 9V26" stroke="#e0ae4a" stroke-width="1"/><path d="${LITTLE}" fill="url(#gold)" stroke="#7a4c0c" stroke-width=".5" stroke-linejoin="round"/>${CAP}`,
+    lit: `<path d="${MOON}" fill="#fff0b8" opacity=".55"/><path d="${MOON}" fill="url(#inner)"/><circle cx="33" cy="33" r="13" fill="url(#inner)" opacity=".7"/><path d="${LITTLE}" fill="#fffbe0"/>` },
+  star: {
+    mask: c => `<path d="${poly(STAR)}" fill="${c}"/>`,
+    shade: `${facets}<path d="${poly(STAR)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linejoin="round"/>${CAP}`,
+    lit: `<path d="${poly(STAR)}" fill="url(#inner)"/><circle cx="30" cy="38" r="9" fill="url(#warm)" opacity=".9"/><path d="M30 16V60M10 38H50" stroke="#fff" stroke-width=".9" opacity=".8"/><circle cx="30" cy="38" r="3.500" fill="#fff"/>` },
+  planet: {
+    mask: c => `<circle cx="30" cy="36" r="17" fill="${c}"/>`,
+    shade: `<g transform="rotate(-20 30 36)"><path d="M14.500 29Q30 33 45.500 29M13 37Q30 42 47 37M15.500 45Q30 49 44.500 45" stroke="#000" stroke-opacity=".2" stroke-width="2.600" fill="none"/><path d="M13.600 33Q30 37 46.400 33" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/></g><circle cx="30" cy="36" r="17" fill="url(#ball)"/><g transform="rotate(-20 30 36)" mask="url(#behind)">${RING} stroke="url(#gold)" stroke-width="4.500"/>${RING} stroke="#4a2c06" stroke-opacity=".6" stroke-width=".8"/></g><path d="M30 8V20" stroke="#e0ae4a" stroke-width="1.600"/>${CAP}`,
+    lit: `<circle cx="30" cy="36" r="17" fill="url(#inner)"/><g transform="rotate(-20 30 36)" mask="url(#behind)">${RING} stroke="#fff3c4" stroke-width="2"/></g>` },
+  ufo: {
+    mask: c => `<path d="${SAUCER}" fill="${c}"/>`,
+    shade: `<ellipse cx="30" cy="20" rx="5" ry="6" fill="#6fdc7a"/><path d="M24 27Q30 22 36 27Z" fill="#4cb85c"/><ellipse cx="27.800" cy="20" rx="1.500" ry="2.300" fill="#10220f" transform="rotate(-18 27.800 20)"/><ellipse cx="32.200" cy="20" rx="1.500" ry="2.300" fill="#10220f" transform="rotate(18 32.200 20)"/><path d="M17 26A13 15 0 0 1 43 26Q30 30 17 26Z" fill="url(#dome)" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><path d="${SAUCER}" fill="url(#tube)" opacity=".65"/><path d="M2 32Q30 42 58 32Q50 43 30 43T2 32Z" fill="#000" opacity=".28"/><path d="M17 26Q30 31 43 26" stroke="url(#gold)" stroke-width="2" fill="none"/>${[[10, 33.500], [20, 36.500], [30, 37.500], [40, 36.500], [50, 33.500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#5a4a2a" stroke="#000" stroke-opacity=".4" stroke-width=".6"/>`).join('')}<path d="M30 7V12" stroke="#e0ae4a" stroke-width="1.800"/>${CAP}`,
+    lit: `<path d="M20 42L4 90H56L40 42Z" fill="url(#beam)"/><path d="M25 42L18 90H42L35 42Z" fill="url(#beam)" opacity=".7"/>${[[10, 33.500], [20, 36.500], [30, 37.500], [40, 36.500], [50, 33.500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="url(#inner)"/><circle cx="${x}" cy="${y}" r="2" fill="#fffbe0"/>`).join('')}<path d="M17 26A13 15 0 0 1 43 26Q30 30 17 26Z" fill="#d8ffb0" opacity=".22"/>` },
+  jellyfish: {
+    mask: c => `${arms(c, ' opacity=".85"')}<path d="${BELL}" fill="${c}" opacity=".92"/>`,
+    shade: `${arms('#fff', ' stroke-opacity=".22"')}<path d="${BELL}" fill="url(#ball)" opacity=".75"/><path d="M14 33Q14 19 22 13M46 33Q46 19 38 13M30 33V13" stroke="#fff" stroke-opacity=".28" stroke-width="1.400" fill="none"/><g fill="#fff" opacity=".5"><circle cx="20" cy="25" r="1.800"/><circle cx="40" cy="26" r="1.500"/><circle cx="34" cy="19" r="1.200"/><circle cx="26" cy="29" r="1.100"/></g><path d="M12 27Q14 16 23 12.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".75"/>${CAP}`,
+    lit: `${arms('#fff0b8', ' stroke-opacity=".6"')}<path d="${BELL}" fill="url(#inner)"/><g fill="#fffbe0"><circle cx="20" cy="25" r="2.200"/><circle cx="40" cy="26" r="1.900"/><circle cx="34" cy="19" r="1.600"/><circle cx="26" cy="29" r="1.500"/></g>` },
+  crystal: {
+    mask: c => `<path d="${GEM}" fill="${c}" opacity=".9"/>`,
+    shade: `<path d="M30 10L12 24L24 28Z" fill="#fff" opacity=".55"/><path d="M30 10L24 28H36Z" fill="#fff" opacity=".3"/><path d="M30 10L48 24L36 28Z" fill="#000" opacity=".12"/><path d="M12 24L16 62L25 58L24 28Z" fill="#fff" opacity=".18"/><path d="M24 28H36L35 58H25Z" fill="#fff" opacity=".38"/><path d="M48 24L44 62L35 58L36 28Z" fill="#000" opacity=".3"/><path d="M16 62L30 85L25 58Z" fill="#000" opacity=".12"/><path d="M25 58H35L30 85Z" fill="#fff" opacity=".12"/><path d="M44 62L30 85L35 58Z" fill="#000" opacity=".45"/><path d="${GEM}M12 24L24 28H36L48 24M24 28L25 58H35L36 28M16 62L25 58L30 85L35 58L44 62" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><path d="M27 32L26.500 48" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".85"/><path d="M23 8H37L40 18L30 13L20 18Z" fill="url(#gold)"/>${CAP}`,
+    lit: `<path d="${GEM}" fill="url(#inner)"/><path d="M24 28H36L35 58H25Z" fill="#fffbe0" opacity=".65"/><path d="M41 20V32M35 26H47M18 56V66M13 61H23" stroke="#fff" stroke-width="1" stroke-linecap="round"/>` },
+  potion: {
+    mask: c => `<path d="${LIQUID}" fill="${c}"/>`,
+    shade: `<path d="${LIQUID}" fill="url(#fade)" opacity=".8"/><ellipse cx="30" cy="48" rx="20" ry="2.600" fill="#fff" opacity=".3"/><g fill="#fff" opacity=".55"><circle cx="22" cy="60" r="2.400"/><circle cx="36" cy="56" r="1.700"/><circle cx="33" cy="66" r="2.900"/><circle cx="41" cy="63" r="1.300"/><circle cx="28" cy="41" r="1.400"/><circle cx="32" cy="35" r="1"/></g><path d="${FLASK}" fill="url(#glass)" stroke="#fff" stroke-opacity=".65" stroke-width="1.200"/><rect x="21.500" y="14" width="17" height="4" rx="2" fill="#dfe8f2" opacity=".85"/><rect x="24.500" y="6" width="11" height="9" rx="2" fill="url(#cork)"/><path d="M24 29H36" stroke="url(#gold)" stroke-width="2.600"/><path d="M12 47Q14 39 21 35" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none" opacity=".85"/><rect x="27" y="0" width="6" height="7" rx="2" fill="url(#gold)"/>`,
+    lit: `<path d="${LIQUID}" fill="url(#inner)"/><path d="${FLASK}" fill="#ffe9a8" opacity=".16"/><g fill="#fffbe0"><circle cx="22" cy="60" r="2.600"/><circle cx="36" cy="56" r="1.900"/><circle cx="33" cy="66" r="3.100"/><circle cx="41" cy="63" r="1.500"/><circle cx="28" cy="41" r="1.600"/><circle cx="32" cy="35" r="1.200"/></g>` },
+  skull: {
+    mask: c => `<path d="${SKULL}" fill="${c}"/>`,
+    shade: `<path d="${SKULL}" fill="url(#ball)" opacity=".75"/><g fill="#140c10">${EYES}<path d="M30 41L26.500 48Q30 46.500 33.500 48Z"/></g><path d="M18 54.500H42M22 51V62M26 51.500V63M30 51.500V63M34 51.500V63M38 51V62" stroke="#140c10" stroke-width="1.200" opacity=".7"/><path d="M39 11L36 17L40 20L37 25" stroke="#140c10" stroke-width="1.100" fill="none" opacity=".6"/>${CAP}`,
+    lit: `<circle cx="19.500" cy="35" r="11" fill="url(#inner)"/><circle cx="40.500" cy="35" r="11" fill="url(#inner)"/><g fill="url(#warm)">${EYES}</g><circle cx="19.500" cy="35.500" r="2.600" fill="#fff"/><circle cx="40.500" cy="35.500" r="2.600" fill="#fff"/><path d="M30 41L26.500 48Q30 46.500 33.500 48Z" fill="#ffc552"/>` },
+  oni: {
+    mask: c => `<path d="${FACE}" fill="${c}"/>`,
+    shade: `<path d="${FACE}" fill="url(#ball)" opacity=".62"/><g fill="url(#gold)" stroke="#5a3508" stroke-width=".6">${HORNS}</g><path d="M4.800 9L10 9.500M6 15L14 14.500M55.200 9L50 9.500M54 15L46 14.500" stroke="#5a3508" stroke-width=".9" opacity=".7"/><path d="M30 20L33 25L30 30L27 25Z" fill="url(#gold)"/><path d="M12 30Q20 28 27.500 36L26 38Q19 33 12 34ZM48 30Q40 28 32.500 36L34 38Q41 33 48 34Z" fill="#160a0d"/><g fill="#f4e6c0">${GLARE}</g><circle cx="20.500" cy="40" r="1.700" fill="#160a0d"/><circle cx="39.500" cy="40" r="1.700" fill="#160a0d"/><path d="M27 41L25 48Q30 51 35 48L33 41" stroke="#000" stroke-opacity=".45" stroke-width="1.300" fill="none"/><path d="${GRIN}" fill="#1a070b"/><path d="M22 52.700H38L36 55.500H24Z" fill="#f7efdc"/><path d="M18 54L20.500 45.500L23.500 53ZM42 54L39.500 45.500L36.500 53Z" fill="#fff8e6" stroke="#5a3508" stroke-width=".4"/><path d="M13 45Q15 50 18 51M47 45Q45 50 42 51" stroke="#000" stroke-opacity=".35" stroke-width="1.200" fill="none"/><rect x="28.800" y="7" width="2.400" height="12" fill="#e0ae4a"/>${CAP}`,
+    lit: `<circle cx="20" cy="39" r="10" fill="url(#inner)"/><circle cx="40" cy="39" r="10" fill="url(#inner)"/><g fill="#fffbe0">${GLARE}</g><path d="${GRIN}" fill="url(#warm)" opacity=".85"/><path d="M22 52.700H38L36 55.500H24Z" fill="#fff"/><path d="M30 20L33 25L30 30L27 25Z" fill="#fffbe0"/>` },
+  balloon: {
+    mask: c => `<path d="${BALLOON}" fill="${c}"/>`,
+    shade: `<path d="M30 7C22 7 17 19 17 30C17 44 25 53 27 62H33C35 53 43 44 43 30C43 19 38 7 30 7Z" fill="#fff" opacity=".82"/><path d="M30 7C27 7 25 19 25 30C25 44 28 53 29 62H31C32 53 35 44 35 30C35 19 33 7 30 7Z" fill="#000" opacity=".2"/><path d="${BALLOON}" fill="url(#ball)" opacity=".72"/><path d="M6 33Q30 41 54 33" stroke="url(#gold)" stroke-width="2.600" fill="none"/><path d="M24.500 63L25.500 73M35.500 63L34.500 73M30 63V73" stroke="#d8c39a" stroke-width=".9"/><rect x="23.500" y="60.500" width="13" height="3" rx="1.500" fill="url(#gold)"/><path d="M24 72H36L35 81Q30 83.500 25 81Z" fill="url(#cork)"/><path d="M24.300 75H35.700M24.700 78H35.300" stroke="#3e230d" stroke-width=".8" opacity=".7"/><rect x="23" y="70.500" width="14" height="2.600" rx="1.300" fill="#8a5a2c"/>${CAP}`,
+    lit: `<path d="${BALLOON}" fill="url(#inner)"/><path d="${BALLOON}" fill="#ffb84d" opacity=".2"/><circle cx="30" cy="66" r="8" fill="url(#inner)"/><path d="M30 57Q35 65 32.500 69Q30 71.500 27.500 69Q25 65 30 57Z" fill="url(#warm)"/><path d="M30 62Q32 66 30 69Q28 66 30 62Z" fill="#fff"/>` },
+};
+const NAMES = Object.keys(ART);
+const COLORS = { brass: '#e0ae4a', pearl: '#e9e6e1', crimson: '#d92b2f', mint: '#55d6a6', midnight: '#3a4566' };
+const draw = (d, parts, color) => parts.map(p => p === 'mask' ? ART[d].mask(color) : ART[d][p]).join('');
+const svg = (w, h, body, scale = 1) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w * scale}" height="${h * scale}" viewBox="0 0 ${w} ${h}">${DEFS}${body}</svg>`;
+
+// A toggle switch hanging from a pull chain: tug + toggle.
+const ICON = `<defs>
+<linearGradient id="bg" x2=".35" y2="1"><stop offset="0" stop-color="#ff4a33"/><stop offset=".5" stop-color="#b3131f"/><stop offset="1" stop-color="#2b0713"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb13d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pill"><stop offset="0" stop-color="#12060b"/><stop offset=".5" stop-color="#3a1420"/><stop offset="1" stop-color="#12060b"/></linearGradient>
+<radialGradient id="knob" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe59a"/><stop offset="1" stop-color="#ff9a24"/></radialGradient></defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<circle cx="50" cy="66" r="50" fill="url(#halo)"/>
+${[2, 9.5, 17, 24.5].map(y => `<circle cx="50" cy="${y}" r="3.1" fill="#ffd98a"/><circle cx="49" cy="${y - 1}" r="1" fill="#fff"/>`).join('')}
+<rect x="44.5" y="27" width="11" height="6" rx="2" fill="url(#gold)"/>
+<rect x="31" y="31" width="38" height="59" rx="19" fill="url(#pill)" stroke="#ffd98a" stroke-width="2.200"/>
+<path d="M44 45L50 51L56 45" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8"/>
+<circle cx="50" cy="71" r="14.500" fill="url(#knob)"/>`;

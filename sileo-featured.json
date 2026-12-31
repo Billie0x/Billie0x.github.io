@@ -1,22 +1,22 @@
 {
   "class": "FeaturedBannersView",
   "itemSize": "{263, 148}",
-  "itemCornerRadius": 12,
+  "itemCornerRadius": 14,
   "banners": [
     {
-      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
-      "title": "Swallow",
-      "package": "com.swallow.tweak",
-      "hideShadow": false
-    },
-    {
-      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+      "url": "https://Billie0x.github.io/assets/banners/tuggle-featured.jpg",
       "title": "Tuggle",
       "package": "com.tuggle.tweak",
       "hideShadow": false
     },
     {
-      "url": "https://Billie0x.github.io/assets/banners/featured-welcome.png",
+      "url": "https://Billie0x.github.io/assets/banners/swallow-featured.jpg",
+      "title": "Swallow",
+      "package": "com.swallow.tweak",
+      "hideShadow": false
+    },
+    {
+      "url": "https://Billie0x.github.io/assets/banners/droplet-featured.jpg",
       "title": "DropletBanner",
       "package": "com.billie.dropletbanner",
       "hideShadow": false

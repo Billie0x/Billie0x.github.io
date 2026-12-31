@@ -2,7 +2,7 @@
   "name": "Billie's Repo",
   "origin": "Billie's Repo",
   "label": "Billie's Repo",
-  "description": "Free iOS jailbreak tweaks supporting Rootless, RootHide, and Rootful.",
+  "description": "Free iOS jailbreak tweaks by Billie, for Rootless and RootHide.",
   "suite": "stable",
   "version": "1.0",
   "codename": "ios",
@@ -13,5 +13,19 @@
   "support": "https://github.com/Billie0x/Billie0x.github.io/issues",
   "social": {
     "github": "https://github.com/Billie0x/Billie0x.github.io"
+  },
+  "tweaks": {
+    "com.tuggle.tweak": {
+      "summary": "A pull lamp for your Lock Screen, in 15 designs or made from your own pictures. Tug it to flip a switch.",
+      "banner": "assets/banners/tuggle-banner.jpg"
+    },
+    "com.swallow.tweak": {
+      "summary": "The Dynamic Island swallows the apps you swipe away. Eleven animations, and one tap brings them back.",
+      "banner": "assets/banners/swallow-banner.jpg"
+    },
+    "com.billie.dropletbanner": {
+      "summary": "Notifications drip out of the Dynamic Island or notch, and snap back in when you flick them up.",
+      "banner": "assets/banners/droplet-banner.jpg"
+    }
   }
 }
