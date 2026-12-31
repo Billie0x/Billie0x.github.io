@@ -11,6 +11,7 @@ https://Billie0x.github.io
 | [Tuggle](https://github.com/Billie0x/Tuggle) | A pull lamp for your Lock Screen. Tug it to flip a switch. |
 | [Swallow](https://github.com/Billie0x/Swallow) | The Dynamic Island swallows the apps you swipe away. |
 | [DropletBanner](https://github.com/Billie0x/DropletBanner) | Notifications drip out of the Dynamic Island or notch. |
+| [Unsaid](https://github.com/Billie0x/Unsaid) | Slide the backspace key to take words back. |
 
 ## Updating a tweak
 

@@ -20,6 +20,12 @@
       "title": "DropletBanner",
       "package": "com.billie.dropletbanner",
       "hideShadow": false
+    },
+    {
+      "url": "https://Billie0x.github.io/assets/banners/unsaid-featured.jpg",
+      "title": "Unsaid",
+      "package": "com.unsaid",
+      "hideShadow": false
     }
   ]
 }
