@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 let repoUrl = 'https://Billie0x.github.io';
 let tweaks = [];
 
-const tint = (t) => (/^#[0-9a-f]{6}$/i.test(t.tint || '') ? t.tint : '#0c0c12');
+const tint = (t) => (/^#[0-9a-f]{6}$/i.test(t.tint || '') ? t.tint : '#5a5965');
 
 const phone = (t, i, all) =>
   `<a class="phone" href="#${escapeHtml(t.id)}" style="--i: ${i}; --n: ${all.length}"><img src="${escapeHtml(t.phone)}" alt="${escapeHtml(t.name)}" width="824" height="1732" /></a>`;

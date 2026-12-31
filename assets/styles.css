@@ -5,12 +5,24 @@
   --soft: #5a5965;
   --surface: #fff;
   --line: #d9d7e2;
-  --tint: #0c0c12;
+  --tint: #5a5965;
+  --lamp-w: 92px;
+  --chain: 92px;
+  --lamp-x: max(36px, calc(50vw - 580px));
   color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --room: #000;
+  --ink: #fff;
+  --soft: #a9a7b2;
+  --surface: #1b1b20;
+  --line: #34333b;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; background: var(--room); }
 body {
+  position: relative;
   margin: 0;
   overflow-x: clip;
   color: var(--ink);
@@ -22,6 +34,54 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #1676ff; outline-offset: 3px; }
+
+/* The lamp. lamp.js hangs it up and moves it. */
+.lamp {
+  --stretch: 0px;
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: var(--lamp-x);
+  width: var(--lamp-w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.lamp:active { cursor: grabbing; }
+.lamp-swing { display: block; transform-origin: 50% 0; }
+.lamp-chain {
+  display: block;
+  width: 10px;
+  height: calc(var(--chain) + var(--stretch));
+  margin: 0 auto -2px;
+  /* Balls on a thin wire. */
+  background:
+    radial-gradient(circle 4.6px at 50% 50%, #ffe9a8, #dda33c 55%, #8a5a14 98%, #0000) 0 100% / 10px 12px,
+    linear-gradient(#a8761f, #a8761f) 50% 0 / 2px 100% no-repeat;
+}
+.lamp-bulb { position: relative; display: block; aspect-ratio: 60 / 72; }
+.lamp-bulb img { position: absolute; inset: 0 0 auto; width: 100%; user-select: none; -webkit-user-select: none; }
+.lamp-lit { opacity: 0; }
+/* By day the glass needs an edge to be seen against a light page. */
+.lamp-bulb img:first-child { filter: drop-shadow(0 0 1px #4a4658) drop-shadow(0 8px 10px #23205030); }
+[data-theme='dark'] .lamp-lit { opacity: 1; }
+[data-theme='dark'] .lamp-bulb img:first-child { filter: none; }
+[data-theme='dark'] .lamp-bulb::before {
+  content: '';
+  position: absolute;
+  inset: -60% -90%;
+  background: radial-gradient(closest-side, #ffd98a99, #ffb24d40 45%, transparent);
+  pointer-events: none;
+}
+/* Its light falls on the page. */
+[data-theme='dark'] body {
+  background: radial-gradient(circle 780px at calc(100% - var(--lamp-x) - var(--lamp-w) / 2) calc(var(--chain) + 50px), #4d3413, #2110058c 45%, transparent) no-repeat;
+}
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 .page { max-width: 1208px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px 56px; }
 
@@ -68,6 +128,8 @@ h1, h2, h3 { line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-w
   from { transform: translateX(calc(((var(--n) - 1) / 2 - var(--i)) * var(--w) * 1.03)) translateY(80px); }
 }
 
+[data-theme='dark'] .phone img { box-shadow: 0 0 0 1.5px #ffffff3d; }
+
 /* Tweaks */
 .list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
 .list-head h2, .add h2 { font-size: clamp(2.3rem, 5vw, 3.5rem); }
@@ -92,7 +154,7 @@ h1, h2, h3 { line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-w
 .add p { max-width: 44ch; margin: 18px auto 24px; font-size: 1.125rem; color: var(--soft); }
 .address { display: inline-flex; align-items: center; max-width: 100%; padding: 6px 6px 6px 24px; border-radius: 30px; background: var(--surface); font-size: 1.125rem; }
 .address code { overflow-x: auto; font: inherit; font-weight: 600; white-space: nowrap; }
-.address button { min-width: 96px; min-height: 48px; margin-left: 16px; border: 0; border-radius: 24px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.address button { min-width: 96px; min-height: 48px; margin-left: 16px; border: 0; border-radius: 24px; background: var(--ink); color: var(--room); font: inherit; font-weight: 700; cursor: pointer; }
 
 .credit { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 104px; }
 .credit strong { display: block; font-size: 1.15rem; }
@@ -100,6 +162,8 @@ h1, h2, h3 { line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-w
 
 /* One tweak's page, also shown inside Zebra and Cydia */
 .depiction { max-width: 808px; }
+:root:has(.depiction) { --chain: 34px; --lamp-w: 48px; }
+.depiction .back { margin-bottom: 32px; }
 .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 16px; font-weight: 700; text-decoration: none; }
 .wide { width: 100%; border-radius: 36px; }
 .about { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 28px 0 14px; }
@@ -123,7 +187,9 @@ h1, h2, h3 { line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-w
 .row-link { font-weight: 700; }
 
 @media (max-width: 760px) {
+  :root { --lamp-w: 62px; --chain: 48px; --lamp-x: 24px; }
   .page { padding-left: 20px; padding-right: 20px; }
+  .hero h1 { margin-top: 60px; }
   .hero h1 { font-size: clamp(3rem, 16.5vw, 5.6rem); }
   .lead { font-size: 1.15rem; }
   /* Four phones don't fit side by side, so the middle ones stand behind the outer ones. */
